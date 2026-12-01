@@ -46,7 +46,9 @@ def _first_headshot(folder: Path) -> Path | None:
 def preview(
     list_dir: Path = typer.Argument(..., help="List folder, e.g. lists/real-estate-2026"),
     headshot: Path | None = typer.Option(None, help="Headshot to use. Default: first image in <list>/headshots/"),
-    name: str = typer.Option(SAMPLE_PERSON.display_name, help="Name line"),
+    first: str = typer.Option(SAMPLE_PERSON.first_name, help="FirstName (used in the filename)"),
+    last: str = typer.Option(SAMPLE_PERSON.last_name, help="LastName (used in the filename)"),
+    name: str | None = typer.Option(None, help="Name line on the card. Default: first + last"),
     title: str = typer.Option(SAMPLE_PERSON.title, help="Position line"),
     company: str = typer.Option(SAMPLE_PERSON.company, help="Company line"),
     debug: bool = typer.Option(False, "--debug", help="Draw the frame, text boxes, baselines and a 50 px grid"),
@@ -62,9 +64,9 @@ def preview(
             raise typer.Exit(1)
 
     person = Person(
-        first_name=SAMPLE_PERSON.first_name,
-        last_name=SAMPLE_PERSON.last_name,
-        full_name=name,
+        first_name=first,
+        last_name=last,
+        full_name=name or "",
         title=title,
         company=company,
     )
