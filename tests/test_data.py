@@ -47,9 +47,9 @@ def test_missing_required_column(tmp_path):
         load_people(p)
 
 
-def test_empty_required_value(tmp_path):
-    p = write(tmp_path, "FirstName,LastName,Title,Company\nA,B,,D\n")
-    with pytest.raises(ValueError, match="row 2: empty Title"):
+def test_empty_name_is_an_error(tmp_path):
+    p = write(tmp_path, "FirstName,LastName,Title,Company\n,B,C,D\n")
+    with pytest.raises(ValueError, match="row 2: empty first or last name"):
         load_people(p)
 
 
