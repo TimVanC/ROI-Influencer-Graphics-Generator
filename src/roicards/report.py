@@ -22,6 +22,8 @@ FLAG_HELP = {
     "file_taken": "best file went to someone else",
     "override_not_found": "overrides.csv / Headshot file not found",
     "override_duplicate": "two people point at the same file",
+    "missing_title": "no Title in people.csv",
+    "missing_company": "no Company in people.csv",
     "slug_collision": "filename is a substring of another person's (importer may mix them up)",
 }
 
@@ -43,7 +45,7 @@ class Row:
 
     @property
     def all_flags(self) -> list[str]:
-        return sorted(set(self.match.flags + self.flags))
+        return sorted(set(self.person.flags + self.match.flags + self.flags))
 
     @property
     def needs_review(self) -> bool:

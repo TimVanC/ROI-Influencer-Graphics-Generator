@@ -57,3 +57,15 @@ def test_duplicate_people_error(tmp_path):
     p = write(tmp_path, "FirstName,LastName,Title,Company\nA,B,C,D\nE,F,G,H\na,b,X,Y\n")
     with pytest.raises(ValueError, match="duplicate people: B, A \\(rows 2 and 4\\)"):
         load_people(p)
+
+
+def test_windows_1252_csv_with_real_headers(tmp_path):
+    p = tmp_path / "people.csv"
+    p.write_bytes("Last Name,First Name,Position,Company,,,,\nO’Toole,Kevin,Chairman,Port Authority,,,,\n,,,,,,,\n".encode("cp1252"))
+    k = load_people(p)[0]
+    assert (k.last_name, k.first_name, k.title, k.company) == ("O'Toole", "Kevin", "Chairman", "Port Authority")
+
+
+def test_missing_title_is_flagged_not_fatal(tmp_path):
+    p = write(tmp_path, "FirstName,LastName,Title,Company\nA,B,,D\n")
+    assert load_people(p)[0].flags == ["missing_title"]

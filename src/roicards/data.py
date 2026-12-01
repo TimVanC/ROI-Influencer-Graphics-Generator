@@ -65,7 +65,7 @@ def _map_columns(columns: list[str]) -> dict[str, str]:
 def load_people(csv_path: Path) -> list[Person]:
     if not csv_path.exists():
         raise FileNotFoundError(f"No people.csv at {csv_path}")
-    df = pd.read_csv(csv_path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    df = _read_csv(csv_path)
     cols = _map_columns(list(df.columns))
 
     missing = [c for c in REQUIRED if c not in cols]
@@ -90,9 +90,11 @@ def load_people(csv_path: Path) -> list[Person]:
             headshot=get("Headshot"),
             row=int(i) + 2,  # header is line 1
         )
-        empty = [c for c in REQUIRED if not getattr(p, _attr(c))]
-        if empty:
-            raise ValueError(f"{csv_path.name} row {p.row}: empty {', '.join(empty)}")
+        if not p.first_name or not p.last_name:
+            raise ValueError(f"{csv_path.name} row {p.row}: empty first or last name")
+        for c in ("Title", "Company"):
+            if not getattr(p, _attr(c)):
+                p.flags.append(f"missing_{c.lower()}")  # rendered with a blank line, flagged for review
         people.append(p)
 
     seen: dict[str, Person] = {}
@@ -107,6 +109,16 @@ def load_people(csv_path: Path) -> list[Person]:
     if not people:
         raise ValueError(f"{csv_path.name} has no people in it")
     return people
+
+
+def _read_csv(csv_path: Path) -> pd.DataFrame:
+    """UTF-8 (with or without BOM) first; Excel on Windows often saves cp1252."""
+    for enc in ("utf-8-sig", "cp1252"):
+        try:
+            return pd.read_csv(csv_path, dtype=str, keep_default_na=False, encoding=enc)
+        except UnicodeDecodeError:
+            continue
+    raise ValueError(f"{csv_path.name}: can't decode as UTF-8 or Windows-1252")
 
 
 def _attr(column: str) -> str:
