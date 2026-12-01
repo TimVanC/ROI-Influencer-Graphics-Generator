@@ -29,3 +29,4 @@ Thumbs.db
 # Client artwork: the repo is public, keep Canva exports local
 lists/*/background.png
 lists/*/reference/
+lists/*/.cache/

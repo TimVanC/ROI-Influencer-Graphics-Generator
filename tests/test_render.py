@@ -97,7 +97,7 @@ output: {{ scale: 1 }}
 
 
 @pytest.mark.skipif(not ARIAL.exists(), reason="needs a system TTF font")
-def test_long_text_shrinks_then_flags(tmp_path):
+def test_long_text_shrinks_then_wraps(tmp_path):
     Image.new("RGB", (768, 500), (0, 0, 0)).save(tmp_path / "background.png")
     font = ARIAL.as_posix()
     (tmp_path / "config.yaml").write_text(f"""
@@ -119,4 +119,43 @@ text:
 
     position = next(tb for tb in result.text_boxes if tb.label == "position")
     assert position.size == 11
-    assert "text_overflow" in result.flags  # wrapping arrives in milestone 5
+    assert "text_wrapped" in result.flags       # shrunk to min_size, then wrapped
+    assert "text_overflow" not in result.flags  # both halves fit in 300 px at 11
+
+
+# --- Text wrapping -------------------------------------------------------------
+
+@pytest.mark.skipif(not ARIAL.exists(), reason="needs a system TTF font")
+def test_very_long_line_wraps_at_min_size_and_shifts_block(tmp_path):
+    from roicards.render import layout_text
+
+    Image.new("RGB", (768, 500), (0, 0, 0)).save(tmp_path / "background.png")
+    font = ARIAL.as_posix()
+    (tmp_path / "config.yaml").write_text(f"""
+list_name: Test
+image_label: X
+canvas: {{ width: 768, height: 500, scale: 2 }}
+background: background.png
+photo_frame: {{ x: 480, y: 100, w: 230, h: 350 }}
+text:
+  anchor_right_x: 475
+  max_width: 200
+  name:     {{ font: "{font}", size: 36, min_size: 22, color: "#FFFFFF", y: 261 }}
+  position: {{ font: "{font}", size: 17, min_size: 14, color: "#FFFFFF", y: 293 }}
+  company:  {{ font: "{font}", size: 17, min_size: 14, color: "#FFFFFF", y: 322 }}
+""", encoding="utf-8")
+    cfg = load_config(tmp_path)
+    p = person(title="Executive Vice President of Commercial Real Estate Development")
+    placed = layout_text(cfg, p)
+    (name, name_b), (pos, pos_b), (co, co_b) = placed
+
+    assert len(pos.lines) == 2 and pos.size == 14
+    assert pos.overflow  # still too wide for 200 px even when wrapped at 14
+    step = 14 * 1.25
+    assert pos_b[1] - pos_b[0] == pytest.approx(step)
+    # block shifted up by half the added height; company pushed down by one line
+    assert name_b[0] == pytest.approx(261 - step / 2)
+    assert co_b[0] == pytest.approx(322 + step / 2)
+
+    result = render_card(cfg, p, Image.new("RGB", (100, 100)))
+    assert "text_wrapped" in result.flags and "text_overflow" in result.flags

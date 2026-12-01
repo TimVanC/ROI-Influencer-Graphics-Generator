@@ -12,10 +12,9 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from .config import ListConfig, TextLine
-from .crop import center_crop
 from .data import Person
 
 log = logging.getLogger(__name__)
@@ -129,7 +128,18 @@ def _rounded_border(size: tuple[int, int], radius: float, width: float, color: s
     return big.resize(size, Image.Resampling.LANCZOS)
 
 
+_backgrounds: dict[tuple, Image.Image] = {}
+
+
 def _load_background(cfg: ListConfig, size: tuple[int, int]) -> Image.Image:
+    """Loaded (and resized) once per run, then copied per card."""
+    key = (cfg.background, size)
+    if key not in _backgrounds:
+        _backgrounds[key] = _read_background(cfg, size)
+    return _backgrounds[key].copy()
+
+
+def _read_background(cfg: ListConfig, size: tuple[int, int]) -> Image.Image:
     if not cfg.background.exists():
         raise FileNotFoundError(f"Background not found: {cfg.background}")
     bg = Image.open(cfg.background).convert("RGBA")
@@ -150,23 +160,72 @@ def _load_background(cfg: ListConfig, size: tuple[int, int]) -> Image.Image:
     return bg
 
 
-def _fit_font(text: str, line: TextLine, max_width: float, scale: int) -> tuple[ImageFont.FreeTypeFont, float, bool]:
-    """Shrink 1 pt at a time until the line fits max_width (FR-3.4, steps 1-2).
+LINE_HEIGHT = 1.25  # of font size, for wrapped second lines
 
-    Returns (font, size used, overflowed). Wrapping onto two lines (steps 3-4)
-    arrives with the text-fitting work in milestone 5; for now a line that
-    still doesn't fit at min_size is drawn at min_size and flagged.
-    """
+
+@dataclass
+class FittedLine:
+    label: str
+    lines: list[str]
+    size: float
+    overflow: bool
+
+
+def _width(text: str, font_path: Path, size: float, scale: int) -> float:
+    return _font(font_path, size * scale).getlength(text) / scale
+
+
+def _best_split(text: str, font_path: Path, size: float, scale: int) -> list[str]:
+    """Split at the word break that makes the wider half as narrow as possible."""
+    words = text.split()
+    if len(words) < 2:
+        return [text]
+    options = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    a, b = min(options, key=lambda ab: max(_width(ab[0], font_path, size, scale), _width(ab[1], font_path, size, scale)))
+    return [a, b]
+
+
+def fit_line(label: str, text: str, line: TextLine, max_width: float, scale: int) -> FittedLine:
+    """Text fitting rules (PRD card layout spec), in order:
+    1. configured size, one line;  2. shrink 1 pt at a time to min_size;
+    3. still too wide: wrap onto two lines at min_size;  4. still too wide: flag text_overflow.
+    Raise min_size in config.yaml to make long lines wrap sooner instead of shrinking."""
     size = line.size
     while size >= line.min_size:
-        font = _font(line.font, size * scale)
-        if font.getlength(text) <= max_width * scale:
-            return font, size, False
+        if _width(text, line.font, size, scale) <= max_width:
+            return FittedLine(label, [text], size, False)
         size -= 1
-    return _font(line.font, line.min_size * scale), line.min_size, True
+    size = line.min_size
+    parts = _best_split(text, line.font, size, scale)
+    overflow = any(_width(part, line.font, size, scale) > max_width for part in parts)
+    return FittedLine(label, parts, size, overflow)
+
+
+def layout_text(cfg: ListConfig, person: Person) -> list[tuple[FittedLine, list[float]]]:
+    """Fit all three lines and return each with its baselines (1x units).
+    Extra wrapped lines push the lines below down; the whole block then shifts
+    up by half the added height so it stays balanced against the photo."""
+    t, s = cfg.text, cfg.canvas.scale
+    fitted = [
+        fit_line("name", person.display_name, t.name, t.max_width, s),
+        fit_line("position", person.title, t.position, t.max_width, s),
+        fit_line("company", person.company, t.company, t.max_width, s),
+    ]
+    shift = 0.0
+    placed = []
+    for fl, line in zip(fitted, (t.name, t.position, t.company)):
+        step = fl.size * LINE_HEIGHT
+        baselines = [line.y + shift + i * step for i in range(len(fl.lines))]
+        placed.append((fl, baselines))
+        shift += step * (len(fl.lines) - 1)
+    if shift:
+        placed = [(fl, [b - shift / 2 for b in bs]) for fl, bs in placed]
+    return placed
 
 
 def render_card(cfg: ListConfig, person: Person, photo: Image.Image) -> RenderResult:
+    """`photo` must already be cropped to the frame's aspect (see crop.py);
+    it is resized to the frame here."""
     s = cfg.canvas.scale
     size = (cfg.canvas.width * s, cfg.canvas.height * s)
     card = _load_background(cfg, size)
@@ -178,7 +237,7 @@ def render_card(cfg: ListConfig, person: Person, photo: Image.Image) -> RenderRe
     x1, y1 = round((f.x + f.w) * s), round((f.y + f.h) * s)
     box_size = (x1 - x0, y1 - y0)
 
-    # Shadow
+    # Shadow / glow
     if f.shadow:
         sh = f.shadow
         ox, oy = round(sh.offset_x * s), round(sh.offset_y * s)
@@ -192,7 +251,10 @@ def render_card(cfg: ListConfig, person: Person, photo: Image.Image) -> RenderRe
         card.alpha_composite(shadow)
 
     # Photo, masked to the rounded frame
-    fitted = center_crop(photo, box_size).convert("RGBA")
+    fitted = photo.convert("RGB")
+    if fitted.size != box_size:
+        fitted = ImageOps.fit(fitted, box_size, Image.Resampling.LANCZOS, centering=(0.5, 0.3))
+    fitted = fitted.convert("RGBA")
     fitted.putalpha(_rounded_mask(box_size, f.radius * s))
     card.alpha_composite(fitted, (x0, y0))
 
@@ -200,21 +262,22 @@ def render_card(cfg: ListConfig, person: Person, photo: Image.Image) -> RenderRe
     if f.border:
         card.alpha_composite(_rounded_border(box_size, f.radius * s, f.border.width * s, f.border.color), (x0, y0))
 
-    # Text: three lines, right-aligned to anchor_right_x, positioned by baseline
+    # Text: right-aligned to anchor_right_x, positioned by baseline
     t = cfg.text
     draw = ImageDraw.Draw(card)
-    for label, text, line in (
-        ("name", person.display_name, t.name),
-        ("position", person.title, t.position),
-        ("company", person.company, t.company),
-    ):
-        font, used_size, overflow = _fit_font(text, line, t.max_width, s)
-        if overflow:
+    for (fl, baselines), line in zip(layout_text(cfg, person), (t.name, t.position, t.company)):
+        if fl.overflow:
             result.flags.append("text_overflow")
-        xy = (t.anchor_right_x * s, line.y * s)
-        draw.text(xy, text, font=font, fill=_rgba(line.color), anchor="rs")
-        bbox = draw.textbbox(xy, text, font=font, anchor="rs")
-        result.text_boxes.append(TextBox(label, text, used_size, tuple(v / s for v in bbox), line.y))
+        if len(fl.lines) > 1:
+            result.flags.append("text_wrapped")
+        font = _font(line.font, fl.size * s)
+        union = None
+        for text, baseline in zip(fl.lines, baselines):
+            xy = (t.anchor_right_x * s, baseline * s)
+            draw.text(xy, text, font=font, fill=_rgba(line.color), anchor="rs")
+            bb = draw.textbbox(xy, text, font=font, anchor="rs")
+            union = bb if union is None else (min(union[0], bb[0]), min(union[1], bb[1]), max(union[2], bb[2]), max(union[3], bb[3]))
+        result.text_boxes.append(TextBox(fl.label, " / ".join(fl.lines), fl.size, tuple(v / s for v in union), baselines[0]))
 
     # Export scale
     out_scale = cfg.output.scale

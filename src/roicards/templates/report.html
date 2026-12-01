@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ list_name }} — card report</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; color: #222; background: #fafafa; }
+  h1 { margin: 0 0 4px; } h2 { margin: 32px 0 12px; font-size: 18px; }
+  .summary span { display: inline-block; margin-right: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px; }
+  .card img { width: 100%; height: auto; display: block; border-radius: 4px; background: #eee; }
+  .card .name { font-weight: 600; margin-top: 8px; }
+  .card .meta { color: #666; font-size: 12px; }
+  .flag { display: inline-block; background: #fff1c2; border: 1px solid #e8b23a; border-radius: 3px;
+          padding: 0 6px; margin: 4px 4px 0 0; font-size: 12px; }
+  .status-review { color: #a66b00; font-weight: 600; } .status-missing { color: #b00020; font-weight: 600; }
+  .noimg { aspect-ratio: 768/500; display: grid; place-items: center; color: #999; background: #eee; border-radius: 4px; }
+  .orphans li { font-family: monospace; }
+  details { margin-top: 24px; } .help dt { font-family: monospace; font-weight: 600; } .help dd { margin: 0 0 6px 0; }
+</style>
+</head>
+<body>
+<h1>{{ list_name }}</h1>
+<p class="summary">
+  <span><b>{{ counts.people }}</b> people</span>
+  <span><b>{{ counts.matched }}</b> matched</span>
+  <span><b>{{ counts.review }}</b> review</span>
+  <span><b>{{ counts.missing }}</b> missing</span>
+  <span><b>{{ counts.orphans }}</b> unused files</span>
+  <span><b>{{ counts.rendered }}</b> rendered</span>
+  <span><b>{{ counts.flagged }}</b> flagged</span>
+</p>
+
+{% macro card(r) %}
+<div class="card">
+  {% if r.rendered %}<img src="{{ output_rel }}/{{ r.output_file }}" alt="" loading="lazy">
+  {% else %}<div class="noimg">not rendered</div>{% endif %}
+  <div class="name">{{ r.person.key }}
+    {% if r.status != 'matched' %}<span class="status-{{ r.status }}">· {{ r.status }}</span>{% endif %}</div>
+  <div class="meta">
+    {% if r.match.file %}{{ r.match.file.name }} ({{ r.match.score }}{% if r.match.source != 'fuzzy' %}, {{ r.match.source }}{% endif %})
+    {% else %}no headshot{% endif %}
+    {% if r.match.runner_up %}<br>runner-up: {{ r.match.runner_up.name }} ({{ r.match.runner_up_score }}){% endif %}
+  </div>
+  {% for f in r.all_flags %}<span class="flag" title="{{ flag_help.get(f, '') }}">{{ f }}</span>{% endfor %}
+</div>
+{% endmacro %}
+
+{% if flagged %}
+<h2>Needs a look ({{ flagged|length }})</h2>
+<div class="grid">{% for r in flagged %}{{ card(r) }}{% endfor %}</div>
+{% endif %}
+
+{% if orphans %}
+<h2>Unused headshot files ({{ orphans|length }})</h2>
+<ul class="orphans">{% for o in orphans %}<li>{{ o.name }}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Clean ({{ clean|length }})</h2>
+<div class="grid">{% for r in clean %}{{ card(r) }}{% endfor %}</div>
+
+<details class="help"><summary>What the flags mean</summary>
+<dl>{% for k, v in flag_help.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+</details>
+</body>
+</html>
