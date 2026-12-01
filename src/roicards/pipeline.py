@@ -74,6 +74,8 @@ def run(
 
     if render:
         _render_rows(cfg, console, select(rows, only or [], sample), force)
+        if not only and not sample:
+            _remove_stale(cfg, {r.output_file for r in rows}, console)
 
     write_csv(rows, result.orphans, d / "report.csv")
     write_html(rows, result.orphans, cfg.list_name, cfg.output.dir, d / "report.html")
@@ -128,6 +130,18 @@ def _render_rows(cfg: ListConfig, console: Console, rows: list[Row], force: bool
             progress.advance(task)
     if skipped:
         console.print(f"[yellow]{len(skipped)} people skipped (no headshot)[/yellow]")
+
+
+def _remove_stale(cfg: ListConfig, current: set[str], console: Console) -> None:
+    """After a full render, drop cards whose person is no longer in people.csv
+    (renamed rows, deletions), so output/ is exactly what gets uploaded."""
+    stale = [f for f in cfg.output.dir.glob("*.png")
+             if f.name not in current and not f.name.startswith("preview")]
+    for f in stale:
+        f.unlink()
+    if stale:
+        console.print(f"Removed {len(stale)} stale card(s) from output/: " + ", ".join(f.name[:40] for f in stale[:5])
+                      + (" ..." if len(stale) > 5 else ""))
 
 
 def _readable_crops(files, size, cfg, cache):

@@ -1,4 +1,4 @@
-234 people, 404 headshot files
+234 people, 406 headshot files, 3 overrides
 INFO     Filename adjusted: 'Atkins, Charles "Chick" - ROI Influencers Real    
          Estate 2026' -> 'Atkins, Charles Chick - ROI Influencers Real Estate  
          2026'                                                                 
@@ -37,9 +37,8 @@ INFO     Filename adjusted: 'Hanson, William C. - ROI Influencers Real Estate
          2026' -> 'Hanson, William C - ROI Influencers Real Estate 2026'       
 INFO     Filename adjusted: 'Harding, Matthew K. - ROI Influencers Real Estate 
          2026' -> 'Harding, Matthew K - ROI Influencers Real Estate 2026'      
-INFO     Filename adjusted: 'Hanson II, James E. Hanson - ROI Influencers Real 
-         Estate 2026' -> 'Hanson II, James E Hanson - ROI Influencers Real     
-         Estate 2026'                                                          
+INFO     Filename adjusted: 'Hanson II, James E. - ROI Influencers Real Estate 
+         2026' -> 'Hanson II, James E - ROI Influencers Real Estate 2026'      
 INFO     Filename adjusted: 'Inglesino, John P. - ROI Influencers Real Estate  
          2026' -> 'Inglesino, John P - ROI Influencers Real Estate 2026'       
 INFO     Filename adjusted: 'Jingoli Jr., Joseph - ROI Influencers Real Estate 
@@ -89,8 +88,8 @@ INFO     Filename adjusted: 'Schiller, Matthew J. - ROI Influencers Real Estate
          2026' -> 'Schiller, Matthew J - ROI Influencers Real Estate 2026'     
 INFO     Filename adjusted: 'Souder, Calvin W. - ROI Influencers Real Estate   
          2026' -> 'Souder, Calvin W - ROI Influencers Real Estate 2026'        
-INFO     Filename adjusted: 'Sr., Joseph A. Panepinto, - ROI Influencers Real  
-         Estate 2026' -> 'Sr, Joseph A Panepinto, - ROI Influencers Real Estate
+INFO     Filename adjusted: 'Panepinto Sr, Joseph A. - ROI Influencers Real    
+         Estate 2026' -> 'Panepinto Sr, Joseph A - ROI Influencers Real Estate 
          2026'                                                                 
 INFO     Filename adjusted: 'Suarez, Jacquelyn A. - ROI Influencers Real Estate
          2026' -> 'Suarez, Jacquelyn A - ROI Influencers Real Estate 2026'     
@@ -124,20 +123,20 @@ INFO     Filename adjusted: 'Schwager, Lara J. - ROI Influencers Real Estate
 WARNING  background.png is 768x500, smaller than the 1536x1000 render size.    
          Export it from Canva at 2x for crisp output.                          
 INFO: [environment.cc:36] Creating LiteRT environment with options
-INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000016A56F13C30, name=CpuAccelerator
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001DBAF66CCB0, name=CpuAccelerator
 INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
 INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
 INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 WARNING: Logging before InitGoogle() is written to STDERR
-W0000 00:00:1796161576.000176   17980 inference_runner_litert.cc:1433] Input tensor memory is not aligned according to LiteRt's memory alignment requirements. Reallocating memory and copying data.
+W0000 00:00:1796163229.443580   47876 inference_runner_litert.cc:1433] Input tensor memory is not aligned according to LiteRt's memory alignment requirements. Reallocating memory and copying data.
 WARNING  Garcia, Sal: can't read Garcia_Sal_silo.tif (cannot identify image    
          file 'C:\\Users\\timmy\\OneDrive\\Desktop\\Programs\\ROI Influencer   
          Graphics                                                              
          Generator\\lists\\real-estate-2026\\headshots\\Garcia_Sal_silo.tif')  
-Rendering Farias, Rose                 ------------------------ 220/220 0:00:20
-14 people skipped (no headshot)
-234 people: 216 matched, 4 review, 14 missing, 184 orphan files, 220 rendered, 
-169 flagged
+Rendering Farias, Rose                 ------------------------ 222/222 0:00:21
+12 people skipped (no headshot)
+234 people: 219 matched, 3 review, 12 missing, 184 orphan files, 222 rendered, 
+170 flagged
 Person           Status   Headshot        Score  Runner-up       Flags         
 Abouzied,        matched  Abouzied_Sher…  100    Sherif          multiple_files
 Sherif                                           Abouzied.jpeg                 
@@ -216,8 +215,6 @@ Monica                    _SM.tif                Casiello.jpeg
 Cheripka, Brian  matched  Cheripka_Bria…  100    Brian           multiple_files
                                                  Cheripka.avif                 
                                                  (100)                         
-Cocoziello,      review   Peter           100    Alexander-Coc…  ambiguous_file
-Peter                     Cocoziello.jp…         (80.9)          low_res       
 Cohen, Edwin H.  matched  Cohen_Ed.tif    100    Edwin H.        multiple_files
                                                  Cohen.jpeg                    
                                                  (100)                         
@@ -293,6 +290,8 @@ Giantomasi,      matched  Francis         100    Giantomasi_Fr…  multiple_file
 Francis                   Giantomasi.JPG         (98)                          
 Gockel, David    matched  Gockel_David.…  100    Dave-Gockel-2…  multiple_files
                                                  (98.6)                        
+Goldberg, Carl   matched  Goldberg_Carl…  100    CarlGoldberg_…  multiple_files
+                                                 (100)                         
 Goldsmith,       matched  Goldsmith_Bob…  100    -               multiple_files
 Robert S.                                                        used_alternat…
 Greek, David     matched  Greek_David_2…  100    greek-david-4…  multiple_files
@@ -314,7 +313,7 @@ Horning, Randy   matched  Horning_Randy…  100    Randy           multiple_file
                                                  Horning.jpeg                  
                                                  (100)                         
 Hanson II,       matched  James E.        100    Hanson_Jimmy_…  multiple_files
-James E. Hanson           Hanson II_.jpg         (98)                          
+James E.                  Hanson II_.jpg         (98)                          
 Inglesino, John  matched  John            100    Joseph          low_res       
 P.                        Inglesino.png          Jingoli,                      
                                                  Jr..png (61.7)                
@@ -329,7 +328,7 @@ Lauren H.                                                        multiple_files
                                                                  used_alternat…
 Racioppi Jr,     matched  Racioppi-2022…  100    Nicholas        multiple_files
 Nicholas                                         Racioppi,                     
-Racioppi,                                        Jr..webp (100)                
+                                                 Jr..webp (100)                
 Kasabach, Peter  matched  Kasabach_Pete…  100    Peter           multiple_files
                                                  Kasabach.jpeg                 
                                                  (100)                         
@@ -385,8 +384,9 @@ Milanaik, Jeff   matched  Milanaik_Jeff…  100    Jeff            multiple_file
 Milano, Gus      matched  Milano_Gus_23…  100    Gus             multiple_files
                                                  Milano.jpeg                   
                                                  (100)                         
-Minno, David J   matched  David           100    -               multiple_files
-                          Minno.jpg                              used_alternat…
+Minno, David J   matched  David           100    David A.        multiple_files
+                          Minno.jpg              Minno.jpeg      used_alternat…
+                                                 (100)                         
 Mlenak, Steven   matched  Mlenak_Steve.…  100    Steven          multiple_files
 G.                                               Mlenak.jpg                    
                                                  (100)                         
@@ -481,8 +481,9 @@ Schreiber, John  matched  Schreiber_Joh…  100    John            multiple_file
 Schwartz,        matched  Jonathan        100    Jonathan        low_res       
 Jonathan                  Schwartz.webp          Schultz.jpeg                  
                                                  (78.5)                        
-Sciaretta,       matched  Richard         100    Gerwitz_Richa…  low_res       
-Richard                   Sciaretta.jpeg         (59.2)                        
+Sciaretta,       matched  Richard         100    Richard         low_res       
+Richard                   Sciaretta.jpeg         Gerwitz.jpeg                  
+                                                 (59.2)                        
 Shearer, Mark    matched  Shearer_mark.…  100    Mark            multiple_files
                                                  Shearer.jpeg                  
                                                  (100)                         
@@ -504,8 +505,8 @@ Sommer, Michael  matched  Sommer_Michae…  100    Michael         multiple_file
 Souder, Calvin   matched  Souder_Calvin…  100    Calvin W.       multiple_files
 W.                                               Souder.avif                   
                                                  (100)                         
-Sr., Joseph A.   missing  -               -      -                             
-Panepinto,                                                                     
+Panepinto Sr,    matched  Joe Panepino    100    -               low_res       
+Joseph A.                 Sr.jpg                                               
 Weiss, Evan      missing  -               -      Jaime           file_taken    
                                                  Weiss.jpeg                    
                                                  (74.7)                        
@@ -548,9 +549,9 @@ Cocoziello,      matched  Alexander-Coc…  100    cocoziello_da…  missing_tit
 Alexander                                        (82.6)                        
 Cocoziello,      matched  cocoziello_da…  100    Alexander-Coc…  missing_title 
 Daniel                                           (86.6)                        
-Cocoziello,      missing  -               -      Peter           file_taken    
-Jr., Peter                                       Cocoziello.jp…  missing_title 
-                                                 (100)                         
+Cocoziello,      matched  Peter           100    -               missing_title 
+Jr., Peter                Cocoziello                                           
+                          Jr.jpg                                               
 Consiglio, Tom   missing  -               -      eugene-thomas…  file_taken    
                                                  (65.2)                        
 Glasgow, Kelli   missing  -               -      -                             
@@ -561,9 +562,8 @@ Mandelbaum,      matched  Mandelbaum_Ra…  100    Mandelbaum_Da…  low_res
 Raphael                                          (78.7)                        
 Oropeza, David   matched  david-oropeza…  100    Brogan_Dave.t…  low_res       
                                                  (63.7)                        
-Panepinto, Jr.,  matched  Joe Panepino    99.6   -               low_res       
-Joseph A.                 Sr.jpg                                 multiple_files
-                                                                 used_alternat…
+Panepinto, Jr.,  matched  Panepinto_Joe…  99.6   Santos_Jorge_…  low_res       
+Joseph A.                                        (60.5)                        
 Peck, Scott      missing  -               -      Scott           file_taken    
                                                  Perkins.jpeg                  
                                                  (71.6)                        
