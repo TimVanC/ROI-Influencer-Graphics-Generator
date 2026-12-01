@@ -1,0 +1,27 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Generated
+.cache/
+lists/*/output/
+lists/*/headshots_clean/
+lists/*/report.csv
+lists/*/report.html
+
+# Per-list private inputs: headshots and people data stay local
+lists/*/headshots/*
+!lists/*/headshots/.gitkeep
+lists/*/people.csv
+lists/*/overrides.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
