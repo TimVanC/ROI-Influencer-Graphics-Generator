@@ -68,3 +68,11 @@ def test_detects_real_face_in_sample_if_present():
         return  # headshots are git-ignored
     faces, detector = crop.detect_faces(crop.load_image(sample))
     assert len(faces) == 1 and detector == "mediapipe"
+
+
+def test_list_headshots_accepts_avif_and_extensionless_images(tmp_path):
+    Image.new("RGB", (10, 10)).save(tmp_path / "a.avif")
+    Image.new("RGB", (10, 10)).save(tmp_path / "noext", format="JPEG")
+    (tmp_path / "notes.txt").write_text("x")
+    (tmp_path / "README").write_text("x")
+    assert [p.name for p in crop.list_headshots(tmp_path)] == ["a.avif", "noext"]

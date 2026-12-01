@@ -98,14 +98,24 @@ def _render_rows(cfg: ListConfig, console: Console, rows: list[Row], force: bool
         for r in todo:
             progress.update(task, description=f"Rendering {r.person.key[:28]:<28}")
             out = cfg.output.dir / r.output_file
-            try:
-                crop = cached_crop(r.match.file, size, cfg.crop, cache)
+            candidates = [r.match.file] + [f for f, _ in r.match.alternatives]
+            for n, headshot in enumerate(candidates):
+                try:
+                    crop = cached_crop(headshot, size, cfg.crop, cache)
+                except Exception as e:
+                    log.warning("%s: can't read %s (%s)", r.person.key, headshot.name, e)
+                    continue
                 rendered = render_card(cfg, r.person, crop.image)
                 rendered.image.save(out)
                 r.flags += crop.flags + rendered.flags
                 r.rendered = True
-            except Exception as e:
-                log.error("%s: %s", r.person.key, e)
+                if n:
+                    r.flags.append("used_alternative")
+                    r.match.file, r.match.alternatives = headshot, [a for a in r.match.alternatives if a[0] != headshot]
+                    if r.match.runner_up == headshot:
+                        r.match.runner_up, r.match.runner_up_score = None, 0.0
+                break
+            else:
                 r.flags.append("render_error")
             progress.advance(task)
     if skipped:

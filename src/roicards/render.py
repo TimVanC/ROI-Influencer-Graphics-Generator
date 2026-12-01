@@ -105,6 +105,7 @@ def _rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
 
 
+@lru_cache(maxsize=8)
 def _rounded_mask(size: tuple[int, int], radius: float) -> Image.Image:
     """Anti-aliased rounded-rectangle mask."""
     w, h = size
@@ -115,6 +116,7 @@ def _rounded_mask(size: tuple[int, int], radius: float) -> Image.Image:
     return big.resize(size, Image.Resampling.LANCZOS)
 
 
+@lru_cache(maxsize=8)
 def _rounded_border(size: tuple[int, int], radius: float, width: float, color: str) -> Image.Image:
     """Anti-aliased rounded-rectangle outline, drawn inside the box (like Canva's stroke)."""
     w, h = size
@@ -126,6 +128,17 @@ def _rounded_border(size: tuple[int, int], radius: float, width: float, color: s
         width=max(1, round(width * SUPERSAMPLE)),
     )
     return big.resize(size, Image.Resampling.LANCZOS)
+
+
+@lru_cache(maxsize=8)
+def _shadow_layer(size, box, radius, ox, oy, blur, opacity, color) -> Image.Image:
+    x0, y0, x1, y1 = box
+    shape = Image.new("L", size, 0)
+    ImageDraw.Draw(shape).rounded_rectangle((x0 + ox, y0 + oy, x1 + ox - 1, y1 + oy - 1), radius=radius, fill=255)
+    alpha = shape.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: round(v * opacity))
+    layer = Image.new("RGBA", size, _rgba(color))
+    layer.putalpha(alpha)
+    return layer
 
 
 _backgrounds: dict[tuple, Image.Image] = {}
@@ -237,18 +250,11 @@ def render_card(cfg: ListConfig, person: Person, photo: Image.Image) -> RenderRe
     x1, y1 = round((f.x + f.w) * s), round((f.y + f.h) * s)
     box_size = (x1 - x0, y1 - y0)
 
-    # Shadow / glow
+    # Shadow / glow (identical for every card, so built once)
     if f.shadow:
         sh = f.shadow
-        ox, oy = round(sh.offset_x * s), round(sh.offset_y * s)
-        shape = Image.new("L", size, 0)
-        ImageDraw.Draw(shape).rounded_rectangle(
-            (x0 + ox, y0 + oy, x1 + ox - 1, y1 + oy - 1), radius=f.radius * s, fill=255
-        )
-        alpha = shape.filter(ImageFilter.GaussianBlur(sh.blur * s)).point(lambda v: round(v * sh.opacity))
-        shadow = Image.new("RGBA", size, _rgba(sh.color))
-        shadow.putalpha(alpha)
-        card.alpha_composite(shadow)
+        card.alpha_composite(_shadow_layer(size, (x0, y0, x1, y1), f.radius * s, round(sh.offset_x * s),
+                                           round(sh.offset_y * s), sh.blur * s, sh.opacity, sh.color))
 
     # Photo, masked to the rounded frame
     fitted = photo.convert("RGB")

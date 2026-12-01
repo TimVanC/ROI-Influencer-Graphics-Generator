@@ -68,10 +68,15 @@ Exit code is 1 when anyone is `review` or `missing`, 0 when the list is clean.
 
 Filenames are normalized (accents, separators, digits, hashes and noise words
 like `headshot`, `final`, `v2` dropped) and scored against every person:
-60% last name, 30% first name (an initial counts), 10% whole name. People get
-files by optimal assignment (Hungarian), never greedily. A bare last name
-(`kim.jpg`) is a confident match only when nobody else on the list shares it;
-two Smiths both land in `review`.
+60% last name, 30% first name (an initial or a nickname counts: Bob/Robert,
+Chick/Charles, Zygi/Zygmunt), 10% whole name. Confident pairs are assigned
+first by optimal assignment (Hungarian), then whoever is left gets a `review`
+match from the remaining files. A bare last name (`kim.jpg`) is a confident
+match only when nobody else on the list shares it; two Smiths both land in
+`review`. When several files look like the same person, the bigger one is
+used and the rest are listed under `multiple_files`; if the chosen file can't
+be read, the next one is used (`used_alternative`). Files that match nobody
+are listed as orphans.
 
 ## Filenames
 

@@ -22,7 +22,43 @@ NOISE_WORDS = {
     "v1", "v2", "v3", "jpg", "jpeg", "png", "tif", "tiff", "heic", "webp", "roi", "nj",
     "influencer", "influencers", "list", "2024", "2025", "2026", "2027",
 }
-SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "esq", "phd", "md", "cpa", "aia", "pe"}
+SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "esq", "phd", "md", "cpa", "aia", "pe", "sior", "do", "mba"}
+
+# Common short forms. Both directions are checked, so "Robert" on the list
+# matches "Bob" in a filename and vice versa.
+NICKNAMES = {
+    "robert": ["bob", "rob", "bobby", "robbie"], "richard": ["rich", "rick", "dick", "richie"],
+    "william": ["bill", "will", "billy", "willie"], "michael": ["mike", "mikey"],
+    "christopher": ["chris"], "nicholas": ["nick", "nicky"], "anthony": ["tony"],
+    "edward": ["ed", "eddie", "ted"], "edwin": ["ed"], "james": ["jim", "jimmy", "jamie"],
+    "joseph": ["joe", "joey"], "thomas": ["tom", "tommy"], "steven": ["steve"], "stephen": ["steve"],
+    "andrew": ["andy", "drew"], "jeffrey": ["jeff"], "david": ["dave"], "daniel": ["dan", "danny"],
+    "matthew": ["matt"], "timothy": ["tim"], "jonathan": ["jon"], "nathaniel": ["nate", "nat"],
+    "eugene": ["gene"], "debra": ["deb", "debbie"], "deborah": ["deb", "debbie"],
+    "elizabeth": ["liz", "beth", "betsy"], "jennifer": ["jen", "jenny"], "rebecca": ["becky"],
+    "patrick": ["pat"], "peter": ["pete"], "samuel": ["sam"], "benjamin": ["ben"],
+    "zygmunt": ["zygi"], "charles": ["charlie", "chuck", "chick"], "lawrence": ["larry"],
+    "gerard": ["gerry", "jerry"], "gerald": ["gerry", "jerry"], "frederick": ["fred"],
+    "ronald": ["ron"], "donald": ["don"], "raymond": ["ray"], "kenneth": ["ken"],
+    "gregory": ["greg"], "douglas": ["doug"], "katherine": ["kate", "kathy", "katie"],
+    "margaret": ["peggy", "meg"], "victor": ["vic"], "vincent": ["vince"], "allen": ["al"],
+    "alexander": ["alex"], "mitchell": ["mitch"], "walter": ["walt"], "harvey": ["harv"],
+    "joshua": ["josh"], "zachary": ["zach"], "abraham": ["abe"], "melissa": ["mel"],
+}
+_NICK_TO_FULL: dict[str, set[str]] = {}
+for _full, _nicks in NICKNAMES.items():
+    for _n in _nicks:
+        _NICK_TO_FULL.setdefault(_n, set()).add(_full)
+
+
+def nickname_forms(first: str) -> set[str]:
+    """{'robert', 'bob', 'rob', ...} for either 'Robert' or 'Bob'."""
+    forms = {first}
+    forms |= set(NICKNAMES.get(first, []))
+    for full in _NICK_TO_FULL.get(first, ()):
+        forms.add(full)
+        forms |= set(NICKNAMES[full])
+    return forms
 
 MATCHED_MIN = 85   # best score needed for `matched`
 REVIEW_MIN = 60    # below this a person is `missing`
@@ -57,19 +93,24 @@ def normalize_filename(name: str) -> list[str]:
 
 def name_parts(person: Person) -> tuple[list[str], list[str]]:
     """(last-name tokens, first-name tokens), folded, suffixes dropped.
-    'van der Berg' -> ['van', 'der', 'berg', 'vanderberg']; 'Smith-Jones' -> ['smith', 'jones', 'smithjones']."""
-    def split(s: str) -> list[str]:
+    'van der Berg' -> ['van', 'der', 'berg', 'vanderberg']; 'Smith-Jones' -> ['smith', 'jones', 'smithjones'].
+    First names: 'Robert E.' -> ['robert', 'bob', 'rob', ...]; initials and joined forms are left out."""
+    def split(s: str, joined: bool) -> list[str]:
         parts = [fold(p) for p in re.split(r"[\s\-]+", s)]
         parts = [p for p in parts if p and p not in SUFFIXES]
-        if len(parts) > 1:
+        if joined and len(parts) > 1:
             parts.append("".join(parts))
         return parts
 
+    last = split(person.last_name, joined=True)
     # Nicknames in parentheses or quotes: Robert "Bob" -> robert, bob
     nick_re = r'["(]([^")]+)[")]'
-    first = split(re.sub(nick_re, " ", person.first_name))
+    first = split(re.sub(nick_re, " ", person.first_name), joined=False)
     first += [fold(n) for n in re.findall(nick_re, person.first_name)]
-    return split(person.last_name), first
+    first = [f for f in first if len(f) > 1 and f not in last]  # no middle initials, no 'James E. Hanson' / 'Hanson'
+    for f in list(first):
+        first += sorted(nickname_forms(f) - set(first))
+    return last, first
 
 
 def _best(tokens: list[str], targets: list[str]) -> float:
@@ -82,7 +123,8 @@ def score(person: Person, tokens: list[str], unique_last: bool) -> float:
         return 0.0
     last, first = name_parts(person)
     joined = "".join(tokens)
-    initial = first[0][0] if first and first[0] else ""
+    initial = fold(person.first_name)[:1]
+    name_like = [t for t in tokens if len(t) > 2 and t not in last]  # tokens that could be a first name
 
     last_score = _best(tokens, last)
     for ln in last:
@@ -97,7 +139,7 @@ def score(person: Person, tokens: list[str], unique_last: bool) -> float:
             first_score = max(first_score, 70)  # smith_j
         if any(t == initial + ln for ln in last for t in tokens):
             first_score = max(first_score, 70)  # jsmith
-    if unique_last and last_score >= 95 and first_score < 50:
+    if unique_last and last_score >= 95 and first_score < 50 and not name_like:
         first_score = 100  # "smith.jpg" and only one Smith on the list
 
     full_score = max(
@@ -118,6 +160,7 @@ class Match:
     runner_up_score: float = 0.0
     source: str = "fuzzy"        # fuzzy | headshot-column | overrides | none
     flags: list[str] = field(default_factory=list)
+    alternatives: list[tuple[Path, float]] = field(default_factory=list)  # unused files that also look like this person
 
 
 @dataclass
@@ -165,58 +208,90 @@ def match_people(
     # Fuzzy for everyone else
     free_people = [i for i in range(len(people)) if i not in matches]
     free_files = [f for f in files if f not in taken]
-    last_counts: dict[str, int] = {}
-    for p in people:
-        last_counts[fold(p.last_name)] = last_counts.get(fold(p.last_name), 0) + 1
+    # A last name is "unique" when none of its tokens belongs to anyone else
+    # (so 'Kushner Meyer' is not unique while there's a 'Kushner').
+    parts = [name_parts(p) for p in people]
+    own_tokens = [last[:-1] if len(last) > 1 else last for last, _ in parts]
+    token_owners: dict[str, set[int]] = {}
+    for i, toks in enumerate(own_tokens):
+        for t in toks:
+            token_owners.setdefault(t, set()).add(i)
+    unique = {i: all(len(token_owners[t]) == 1 for t in toks) for i, toks in enumerate(own_tokens)}
 
+    S = np.zeros((len(free_people), len(free_files)))
     if free_people and free_files:
         tokens = [normalize_filename(f.name) for f in free_files]
-        S = np.zeros((len(free_people), len(free_files)))
         for r, i in enumerate(free_people):
-            unique = last_counts[fold(people[i].last_name)] == 1
             for c, toks in enumerate(tokens):
-                S[r, c] = score(people[i], toks, unique)
+                S[r, c] = score(people[i], toks, unique[i])
 
-        rows, cols = linear_sum_assignment(S, maximize=True)
-        assigned = dict(zip(rows, cols))
-        for r, i in enumerate(free_people):
-            p = people[i]
-            order = np.argsort(-S[r])
-            best_c, best = int(order[0]), float(S[r, order[0]])
-            c = assigned.get(r)
-            if c is None or S[r, c] < REVIEW_MIN:
-                m = Match(p, "missing")
-                if best >= REVIEW_MIN:  # wanted a file that went to someone else
-                    m.runner_up, m.runner_up_score = free_files[best_c], best
-                    m.flags.append("file_taken")
-                matches[i] = m
-                continue
-            s = float(S[r, c])
-            others = [(float(S[r, k]), k) for k in order if k != c]
-            ru_score, ru_c = others[0] if others else (0.0, None)
-            # Another person who wants the same file nearly as much (two Smiths)
-            rivals = [S[r2, c] for r2 in range(len(free_people)) if r2 != r]
-            rival = max(rivals) if rivals else 0.0
-            status = "matched"
-            flags = []
-            if s < MATCHED_MIN:
-                status = "review"
-            if s - ru_score < MARGIN and ru_score >= REVIEW_MIN:
-                status, flags = "review", ["close_runner_up"]
-            if s - rival < MARGIN and rival >= REVIEW_MIN:
-                status, flags = "review", flags + ["ambiguous_file"]
-            matches[i] = Match(
-                p, status, free_files[c], s,
-                runner_up=free_files[ru_c] if ru_c is not None and ru_score > 0 else None,
-                runner_up_score=ru_score, flags=flags,
-            )
-            taken.add(free_files[c])
-    else:
-        for i in free_people:
-            matches[i] = Match(people[i], "missing")
+    # Pass 1: confident pairs only. Pass 2: whoever is left, among files that
+    # aren't a confidently matched person's spare photo. This stops a second
+    # photo of Ras Baraka going to someone whose name merely resembles it.
+    assigned: dict[int, int] = {}
+    if free_people and free_files:
+        sizes = np.array([f.stat().st_size for f in free_files], dtype=float)
+        tiebreak = 0.9 * sizes / max(sizes.max(), 1)  # prefer the bigger (print-res) file on equal scores
+
+        strong = np.where(S >= MATCHED_MIN, S + tiebreak, 0.0)
+        for r, c in zip(*linear_sum_assignment(strong, maximize=True)):
+            if S[r, c] >= MATCHED_MIN:
+                assigned[int(r)] = int(c)
+        spare = {c for c in range(len(free_files)) if c not in assigned.values()
+                 and any(S[r, c] >= MATCHED_MIN for r in assigned)}
+        rows2 = [r for r in range(len(free_people)) if r not in assigned]
+        cols2 = [c for c in range(len(free_files)) if c not in assigned.values() and c not in spare]
+        if rows2 and cols2:
+            weak = np.array([[S[r, c] + tiebreak[c] if S[r, c] >= REVIEW_MIN else 0.0 for c in cols2] for r in rows2])
+            for rr, cc in zip(*linear_sum_assignment(weak, maximize=True)):
+                r, c = rows2[rr], cols2[cc]
+                if S[r, c] >= REVIEW_MIN:
+                    assigned[r] = c
+    confident = {c: r for r, c in assigned.items() if S[r, c] >= MATCHED_MIN}
+
+    for r, i in enumerate(free_people):
+        p = people[i]
+        order = [int(k) for k in np.argsort(-S[r])] if free_files else []
+        c = assigned.get(r)
+        if c is None:
+            m = Match(p, "missing")
+            if order and S[r, order[0]] >= REVIEW_MIN:  # wanted a file that went to someone else
+                m.runner_up, m.runner_up_score = free_files[order[0]], float(S[r, order[0]])
+                m.flags.append("file_taken")
+            matches[i] = m
+            continue
+        s = float(S[r, c])
+        others = [(float(S[r, k]), k) for k in order if k != c]
+        ru_score, ru_c = others[0] if others else (0.0, None)
+        rivals = [S[r2, c] for r2 in range(len(free_people)) if r2 != r]
+        rival = max(rivals) if rivals else 0.0
+        status, flags = ("matched" if s >= MATCHED_MIN else "review"), []
+        # Runner-up confidently taken by someone else: this person may have the wrong file.
+        # A runner-up nobody took is just a second photo (multiple_files, below).
+        if s - ru_score < MARGIN and ru_score >= REVIEW_MIN and ru_c in confident and confident[ru_c] != r:
+            status, flags = "review", ["close_runner_up"]
+        if s - rival < MARGIN and rival >= REVIEW_MIN:  # someone else wants this file nearly as much
+            status, flags = "review", flags + ["ambiguous_file"]
+        matches[i] = Match(
+            p, status, free_files[c], s,
+            runner_up=free_files[ru_c] if ru_c is not None and ru_score > 0 else None,
+            runner_up_score=ru_score, flags=flags,
+        )
+        taken.add(free_files[c])
 
     ordered = [matches[i] for i in range(len(people))]
     orphans = [f for f in files if f not in taken]
+
+    # Several files for one person (FR: duplicates): the chosen one is the
+    # best score; the rest are flagged so a human can pick.
+    if free_people and free_files:
+        orphan_cols = [c for c, f in enumerate(free_files) if f in orphans]
+        for r, i in enumerate(free_people):
+            m = matches[i]
+            alts = [(free_files[c], float(S[r, c])) for c in orphan_cols if S[r, c] >= MATCHED_MIN]
+            if alts and m.file is not None and m.status == "matched":
+                m.alternatives = sorted(alts, key=lambda a: -a[1])
+                m.flags.append("multiple_files")
     return MatchResult(ordered, orphans)
 
 

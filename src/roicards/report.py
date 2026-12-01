@@ -24,6 +24,9 @@ FLAG_HELP = {
     "override_duplicate": "two people point at the same file",
     "missing_title": "no Title in people.csv",
     "missing_company": "no Company in people.csv",
+    "multiple_files": "other unused files also look like this person; check the right one was picked",
+    "used_alternative": "the best-scoring file could not be read; rendered from the next one",
+    "render_error": "no readable headshot; see the log",
     "slug_collision": "filename is a substring of another person's (importer may mix them up)",
 }
 
@@ -56,17 +59,18 @@ def write_csv(rows: list[Row], orphans: list[Path], path: Path) -> None:
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["LastName", "FirstName", "Status", "Headshot", "Score", "RunnerUp", "RunnerUpScore",
-                    "Source", "Flags", "OutputFile"])
+                    "Source", "Flags", "Alternatives", "OutputFile"])
         for r in rows:
             m = r.match
             w.writerow([
                 r.person.last_name, r.person.first_name, m.status,
                 m.file.name if m.file else "", m.score or "",
                 m.runner_up.name if m.runner_up else "", m.runner_up_score or "",
-                m.source, " ".join(r.all_flags), r.output_file,
+                m.source, " ".join(r.all_flags),
+                "; ".join(f"{f.name} ({s:g})" for f, s in m.alternatives), r.output_file,
             ])
         for o in orphans:
-            w.writerow(["", "", "orphan", o.name, "", "", "", "", "", ""])
+            w.writerow(["", "", "orphan", o.name, "", "", "", "", "", "", ""])
 
 
 def write_html(rows: list[Row], orphans: list[Path], list_name: str, output_dir: Path, path: Path) -> None:

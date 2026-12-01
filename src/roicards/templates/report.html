@@ -42,6 +42,7 @@
     {% if r.match.file %}{{ r.match.file.name }} ({{ r.match.score }}{% if r.match.source != 'fuzzy' %}, {{ r.match.source }}{% endif %})
     {% else %}no headshot{% endif %}
     {% if r.match.runner_up %}<br>runner-up: {{ r.match.runner_up.name }} ({{ r.match.runner_up_score }}){% endif %}
+    {% for f, s in r.match.alternatives %}<br>also: {{ f.name }} ({{ s }}){% endfor %}
   </div>
   {% for f in r.all_flags %}<span class="flag" title="{{ flag_help.get(f, '') }}">{{ f }}</span>{% endfor %}
 </div>

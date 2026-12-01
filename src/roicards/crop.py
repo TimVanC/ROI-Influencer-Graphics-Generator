@@ -24,16 +24,30 @@ from .config import Crop
 register_heif_opener()
 log = logging.getLogger(__name__)
 
-IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"}
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff", ".avif"}
 SRGB = ImageCms.createProfile("sRGB")
 MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "blaze_face_short_range.tflite"
+
+
+def _is_image(path: Path) -> bool:
+    """Files with a known extension pass; a file with no extension (an emailed
+    'James E. Hanson') is sniffed."""
+    if path.suffix.lower() in IMAGE_EXTENSIONS:
+        return True
+    if path.suffix or path.name.startswith("."):
+        return False
+    try:
+        with Image.open(path):
+            return True
+    except Exception:
+        return False
 
 
 def list_headshots(folder: Path) -> list[Path]:
     """Every image under folder, subfolders included, sorted."""
     if not folder.exists():
         return []
-    return sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS)
+    return sorted(p for p in folder.rglob("*") if p.is_file() and _is_image(p))
 
 
 def load_image(path: Path) -> Image.Image:

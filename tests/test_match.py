@@ -68,8 +68,10 @@ def test_normalize_filename(filename, tokens):
 def test_name_parts_compound_and_suffix():
     assert name_parts(P("Hendrik", "van der Berg")) == (["van", "der", "berg", "vanderberg"], ["hendrik"])
     assert name_parts(P("Alexandra", "Smith-Jones")) == (["smith", "jones", "smithjones"], ["alexandra"])
-    assert name_parts(P("Robert", "Smith Jr.")) == (["smith"], ["robert"])
-    assert name_parts(P('Robert "Bob"', "Smith")) == (["smith"], ["robert", "bob"])
+    assert name_parts(P("Robert E.", "Smith Jr."))[0] == ["smith"]
+    assert name_parts(P("Robert E.", "Smith Jr."))[1][:2] == ["robert", "bob"]      # no middle initial, nicknames added
+    assert "hanson" not in name_parts(P("James E. Hanson", "Hanson II"))[1]         # first name repeating the last
+    assert name_parts(P('Robert "Bob"', "Smith"))[1][:2] == ["robert", "bob"]
 
 
 # --- FR-1.2 scoring ----------------------------------------------------------
@@ -161,3 +163,53 @@ def test_load_overrides(tmp_path):
     p.write_text("LastName,FirstName,Headshot\nSt. John,Mary,mary.jpg\nKim,Angela,\n", encoding="utf-8")
     assert load_overrides(p) == {"st. john, mary": "mary.jpg"}
     assert load_overrides(tmp_path / "missing.csv") == {}
+
+
+# --- Lessons from the real Real Estate folder ---------------------------------
+
+def test_nicknames_both_directions():
+    assert s("Robert", "Goldsmith", "Goldsmith_Bob.tif", unique=True) >= MATCHED_MIN
+    assert s("Bob", "Klausner", "klausner_robert_bio.jpeg", unique=True) >= MATCHED_MIN
+    assert s('Charles "Chick"', "Atkins", "Chick Atkins Final.jpg", unique=False) >= MATCHED_MIN
+    assert s("Zygmunt", "Wilf", "Wilf_Zygi.tif", unique=False) >= MATCHED_MIN
+
+
+def test_middle_initial_does_not_score_as_first_name():
+    # 'Peter O.' must not get credit for the 'o' in 'jon'
+    assert s("Peter O.", "Hanson", "Jon Hanson.jpg", unique=False) < MATCHED_MIN - 5
+    assert s("Jon F.", "Hanson", "Jon Hanson.jpg", unique=False) >= MATCHED_MIN
+
+
+def test_last_name_that_is_also_a_first_name(tmp_path):
+    # Itay Ron must not claim "Ron Ladell.jpeg" even though 'Ron' is a unique last name
+    fs, folder = files(tmp_path, ["Ron Ladell.jpeg", "Itay_Ron.tif"])
+    r = match_people([P("Ronald", "Ladell"), P("Itay", "Ron")], fs, folder)
+    assert [m.file.name for m in r.matches] == ["Ron Ladell.jpeg", "Itay_Ron.tif"]
+    assert {m.status for m in r.matches} == {"matched"}
+
+
+def test_compound_last_name_is_not_unique_when_a_part_is_shared(tmp_path):
+    fs, folder = files(tmp_path, ["Tammy_Smith.jpeg", "Jennifer Phillips Smith.jpeg"])
+    r = match_people([P("Tammy", "Smith"), P("Jennifer", "Phillips Smith")], fs, folder)
+    assert [m.file.name for m in r.matches] == ["Tammy_Smith.jpeg", "Jennifer Phillips Smith.jpeg"]
+    assert {m.status for m in r.matches} == {"matched"}
+
+
+def test_second_photo_is_flagged_not_stolen(tmp_path):
+    # Ras Baraka has two files; Rose Farias has none and must not be given the spare.
+    fs, folder = files(tmp_path, ["Ras Baraka.webp", "Baraka_Ras_portrait_SM.tif"])
+    (tmp_path / "Baraka_Ras_portrait_SM.tif").write_bytes(b"x" * 100)  # bigger: preferred
+    r = match_people([P("Ras", "Baraka"), P("Rose", "Farias")], fs, folder)
+    baraka, farias = r.matches
+    assert baraka.status == "matched" and baraka.file.name == "Baraka_Ras_portrait_SM.tif"
+    assert "multiple_files" in baraka.flags and [a[0].name for a in baraka.alternatives] == ["Ras Baraka.webp"]
+    assert farias.status == "missing"
+    assert [o.name for o in r.orphans] == ["Ras Baraka.webp"]
+
+
+def test_same_name_twice_on_the_list_is_ambiguous(tmp_path):
+    fs, folder = files(tmp_path, ["Peter Cocoziello.jpeg"])
+    r = match_people([P("Peter", "Cocoziello"), P("Peter", "Cocoziello, Jr.")], fs, folder)
+    statuses = sorted(m.status for m in r.matches)
+    assert statuses == ["missing", "review"]
+    assert any("ambiguous_file" in m.flags for m in r.matches)
