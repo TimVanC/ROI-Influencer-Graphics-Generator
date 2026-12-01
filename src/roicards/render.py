@@ -6,6 +6,8 @@ rectangle -> frame border -> text. Everything is drawn at `canvas.scale`
 """
 
 import logging
+import re
+import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -19,27 +21,59 @@ from .data import Person
 log = logging.getLogger(__name__)
 
 SUPERSAMPLE = 4  # rounded corners are drawn this much larger, then shrunk, for smooth edges
-WINDOWS_ILLEGAL = '\\/:*?"<>|'
+FILENAME_REMOVE = set('\\/:*?"<>|&.')  # Windows-illegal, plus '&' and '.' (see output_filename)
 
 
 # --- Output filename (contract with the WordPress importer plugin) ---------
 
+def strip_accents(text: str) -> str:
+    """Peña -> Pena. Used for filenames only; the card keeps accents."""
+    return "".join(ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch))
+
+
 def output_filename(person: Person, image_label: str) -> str:
     """Filename the importer plugin looks for (FR-3.5).
 
-    Mirrors the plugin byte for byte:
+    Starts from the plugin's own construction:
         $raw = $lastname . ', ' . $firstname . ' - ' . $image_label;
         if ('' !== trim($imagefilename)) $raw = trim($imagefilename);
-    then adds the .png extension. Only characters Windows forbids in
-    filenames are removed (FR-3.6); apostrophes and accents are kept.
+    The plugin then matches with sanitize_title($raw) as a case-insensitive
+    substring of the uploaded file's name, so we only drop what would break
+    that match or can't be saved on Windows:
+      - accents are stripped (sanitize_title strips them too)
+      - ':' '&' and other Windows-illegal characters are removed
+      - '.' is removed: sanitize_title turns it into '-' but WordPress keeps
+        it in uploaded filenames, so "St. John" would never match
+    Apostrophes and commas stay as typed.
     """
     raw = person.image_file_name.strip() or f"{person.last_name}, {person.first_name} - {image_label}"
-    clean = "".join(ch for ch in raw if ch not in WINDOWS_ILLEGAL)
-    if clean != raw:
-        log.warning("Removed characters Windows can't save from filename: %r -> %r", raw, clean)
-    if not clean.lower().endswith(".png"):
-        clean += ".png"
-    return clean
+    stem = raw[:-4] if raw.lower().endswith(".png") else raw
+    clean = strip_accents(stem)
+    clean = "".join(ch for ch in clean if ch not in FILENAME_REMOVE)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if clean != stem:
+        log.info("Filename adjusted: %r -> %r", stem, clean)
+    return clean + ".png"
+
+
+def wp_slug(text: str) -> str:
+    """Approximation of WordPress sanitize_title(), which the importer uses to match files."""
+    s = strip_accents(text).lower().replace(".", "-")
+    s = re.sub(r"[^a-z0-9 _-]", "", s)
+    s = re.sub(r"\s+", "-", s)
+    return re.sub(r"-+", "-", s).strip("-")
+
+
+def find_slug_collisions(filenames: list[str]) -> list[tuple[str, str]]:
+    """Pairs (a, b) where a's slug is inside b's slug, e.g. "smith-john" in
+    "goldsmith-john". The importer could attach a's card to b's post."""
+    slugs = {name: wp_slug(name.removesuffix(".png")) for name in filenames}
+    return [
+        (a, b)
+        for a, sa in slugs.items()
+        for b, sb in slugs.items()
+        if a != b and sa in sb
+    ]
 
 
 # --- Rendering --------------------------------------------------------------

@@ -1,35 +1,34 @@
 # Real Estate 2026 card settings.
 # All coordinates are 1x units of the 768 x 500 card. Decimals are fine:
-# at scale 2 a value like 480.5 lands on a whole pixel.
+# at scale 2 a value like 112.5 lands on a whole pixel.
 #
-# Starting values were measured from the Energy 2026 sample card
-# ('26 Energy List Influencer card.png). They are not final: tune them with
-#   roicards preview lists/real-estate-2026 --debug --compare <canva card.png>
-# until the render matches the Canva card, then lock them in here.
+# Values measured from the Canva template and a finished Canva card
+# (reference/canva-template.png, reference/canva-sample.png). Fine-tune with
+#   roicards preview lists/real-estate-2026 --debug --compare reference/canva-sample.png
 
 list_name: "Real Estate 2026"
-image_label: "Power List 2026 Real Estate"   # must match the importer's Image Label exactly
+image_label: "ROI Influencers Real Estate 2026"   # must match the importer's Image Label exactly
 
 canvas: { width: 768, height: 500, scale: 2 }   # render at 2x
 background: background.png                      # Canva export, frame + per-person text removed
 
+# Colors (baked into background.png): green #3C552D, cream band #F7F4EA, gold line #E8B23A
 photo_frame:
-  x: 480.5
-  y: 99
-  w: 233.5
+  x: 475
+  y: 112.5
+  w: 234
   h: 351
   radius: 14
-  border: { width: 2, color: "#7897AA" }
-  # Soft shadow under the frame (visible on the bottom bar of the sample).
-  # Set to null if the Canva background export already includes it.
-  shadow: { offset_x: 0, offset_y: 8, blur: 12, opacity: 0.25, color: "#000000" }
+  border: { width: 2, color: "#E8B23A" }
+  # Gold glow around the frame (not in background.png, so we draw it)
+  shadow: { offset_x: 0, offset_y: 0, blur: 26, opacity: 0.17, color: "#E8B23A" }
 
 text:
-  anchor_right_x: 475     # right edge of all three lines
-  max_width: 300          # lines wider than this shrink toward min_size
-  name:     { font: fonts/Montserrat-Bold.ttf,   size: 36, min_size: 22, color: "#FFFFFF", y: 281 }   # y = baseline
-  position: { font: fonts/Montserrat-Medium.ttf, size: 17, min_size: 11, color: "#EADDF2", y: 313 }
-  company:  { font: fonts/Montserrat-Medium.ttf, size: 17, min_size: 11, color: "#D6C5E1", y: 341 }
+  anchor_right_x: 469     # right edge of all three lines
+  max_width: 432          # Canva doesn't shrink long names until they'd pass x 37
+  name:     { font: fonts/MontserratClassic-Bold.ttf, size: 37.25, min_size: 22, color: "#FFFFFF", y: 261 }   # y = baseline
+  position: { font: fonts/Montserrat-Medium.ttf,      size: 17.25, min_size: 11, color: "#E3EFCF", y: 293.5 }
+  company:  { font: fonts/Montserrat-Medium.ttf,      size: 17.25, min_size: 11, color: "#F7F4EA", y: 322.5 }
 
 crop: { face_height_ratio: 0.42, face_center_y: 0.38 }   # used from milestone 3
 

@@ -22,10 +22,10 @@ If `uv` isn't on your PATH, `py -m uv sync` / `py -m uv run roicards ...` works 
 
 | File | Where | Notes |
 | --- | --- | --- |
-| Fonts | `fonts/` | `Montserrat-Bold.ttf`, `Montserrat-Medium.ttf` (or whatever the Canva template really uses; update `config.yaml`) |
+| Fonts | `fonts/` (committed) | `MontserratClassic-Bold.ttf` = Montserrat v6.002 Bold, which matches Canva's "Montserrat Classic"; `Montserrat-Medium.ttf` = v7.222. Both SIL OFL, see `fonts/OFL.txt`. |
 | Background | `lists/real-estate-2026/background.png` | Canva card with the photo frame and per-person text deleted. Export at **2x** (1536 x 1000) so it matches the render scale. |
 | Headshot | `lists/real-estate-2026/headshots/` | Any one photo. Headshots are git-ignored. |
-| Canva card | anywhere | One finished card from Canva, for side-by-side comparison. |
+| Canva card | `lists/real-estate-2026/reference/` | Finished Canva card for `--compare`. Background and reference art are git-ignored (public repo). |
 
 ## Tuning the layout
 

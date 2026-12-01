@@ -5,9 +5,9 @@ from PIL import Image
 
 from roicards.config import load_config
 from roicards.data import Person
-from roicards.render import output_filename, render_card
+from roicards.render import find_slug_collisions, output_filename, render_card, wp_slug
 
-LABEL = "Power List 2026 Real Estate"
+LABEL = "ROI Influencers Real Estate 2026"
 
 
 def person(**kw) -> Person:
@@ -19,7 +19,7 @@ def person(**kw) -> Person:
 
 def test_filename_default_matches_plugin_construction():
     # plugin: $lastname . ', ' . $firstname . ' - ' . $image_label
-    assert output_filename(person(), LABEL) == "Russo, Michael - Power List 2026 Real Estate.png"
+    assert output_filename(person(), LABEL) == "Russo, Michael - ROI Influencers Real Estate 2026.png"
 
 
 def test_filename_uses_image_file_name_trimmed():
@@ -31,14 +31,34 @@ def test_filename_does_not_double_png_extension():
     assert output_filename(person(image_file_name="Russo Card.png"), LABEL) == "Russo Card.png"
 
 
-def test_filename_keeps_apostrophes_and_accents():
+def test_filename_strips_accents_keeps_apostrophes():
     p = person(first_name="José", last_name="O'Brien-Peña")
-    assert output_filename(p, LABEL) == "O'Brien-Peña, José - Power List 2026 Real Estate.png"
+    assert output_filename(p, LABEL) == "O'Brien-Pena, Jose - ROI Influencers Real Estate 2026.png"
 
 
-def test_filename_removes_only_windows_illegal_characters():
-    p = person(first_name='A/B', last_name='C:D?')
-    assert output_filename(p, LABEL) == "CD, AB - Power List 2026 Real Estate.png"
+def test_filename_removes_colon_ampersand_period_and_windows_illegal():
+    p = person(first_name="Mary", last_name="St. John & Co: A/B?")
+    assert output_filename(p, LABEL) == "St John Co AB, Mary - ROI Influencers Real Estate 2026.png"
+
+
+def test_card_keeps_accents():
+    assert person(first_name="José", last_name="Peña").display_name == "José Peña"
+
+
+def test_filename_slug_matches_plugin_slug():
+    # plugin matches sanitize_title(raw) inside the uploaded filename; our cleaning must not change the slug
+    for first, last in [("José", "Peña"), ("Mary", "St. John"), ("Sean", "O'Brien"), ("Al", "Smith Jr.")]:
+        raw = f"{last}, {first} - {LABEL}"
+        assert wp_slug(output_filename(person(first_name=first, last_name=last), LABEL)[:-4]) == wp_slug(raw)
+
+
+def test_slug_collisions():
+    names = [
+        "Smith, John - ROI Influencers Real Estate 2026.png",
+        "Goldsmith, John - ROI Influencers Real Estate 2026.png",
+        "Russo, Michael - ROI Influencers Real Estate 2026.png",
+    ]
+    assert find_slug_collisions(names) == [(names[0], names[1])]
 
 
 # --- Render smoke test -------------------------------------------------------
