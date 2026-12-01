@@ -1,4 +1,4 @@
-234 people, 406 headshot files, 3 overrides
+234 people, 421 headshot files, 3 overrides
 INFO     Filename adjusted: 'Atkins, Charles "Chick" - ROI Influencers Real    
          Estate 2026' -> 'Atkins, Charles Chick - ROI Influencers Real Estate  
          2026'                                                                 
@@ -122,21 +122,22 @@ INFO     Filename adjusted: 'Schwager, Lara J. - ROI Influencers Real Estate
          2026' -> 'Schwager, Lara J - ROI Influencers Real Estate 2026'        
 WARNING  background.png is 768x500, smaller than the 1536x1000 render size.    
          Export it from Canva at 2x for crisp output.                          
-INFO: [environment.cc:36] Creating LiteRT environment with options
-INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001DBAF66CCB0, name=CpuAccelerator
-INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
-INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
-INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
-WARNING: Logging before InitGoogle() is written to STDERR
-W0000 00:00:1796163229.443580   47876 inference_runner_litert.cc:1433] Input tensor memory is not aligned according to LiteRt's memory alignment requirements. Reallocating memory and copying data.
 WARNING  Garcia, Sal: can't read Garcia_Sal_silo.tif (cannot identify image    
          file 'C:\\Users\\timmy\\OneDrive\\Desktop\\Programs\\ROI Influencer   
          Graphics                                                              
          Generator\\lists\\real-estate-2026\\headshots\\Garcia_Sal_silo.tif')  
-Rendering Farias, Rose                 ------------------------ 222/222 0:00:21
-12 people skipped (no headshot)
-234 people: 219 matched, 3 review, 12 missing, 184 orphan files, 222 rendered, 
-170 flagged
+C:\Users\timmy\OneDrive\Desktop\Programs\ROI Influencer Graphics Generator\.venv\Lib\site-packages\PIL\Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001362AD489E0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796164884.859770   46904 inference_runner_litert.cc:1433] Input tensor memory is not aligned according to LiteRt's memory alignment requirements. Reallocating memory and copying data.
+Rendering Farias, Rose                 ------------------------ 234/234 0:00:17
+234 people: 234 matched, 0 review, 0 missing, 187 orphan files, 234 rendered, 
+162 flagged
 Person           Status   Headshot        Score  Runner-up       Flags         
 Abouzied,        matched  Abouzied_Sher…  100    Sherif          multiple_files
 Sherif                                           Abouzied.jpeg                 
@@ -238,7 +239,7 @@ Curtis, Stacie   matched  Curtis_Stacie…  100    Stacie          multiple_file
 Dahms, Gary      matched  Dahms_Gary_21…  100    Gary            multiple_files
                                                  Dahms.jpeg                    
                                                  (100)                         
-Davis, Morris    matched  Davis_Morris_…  100    Davis_Morris_…  multiple_files
+Davis, Morris    matched  Davis_Morris_…  100    morris-a-davi…  multiple_files
                           (1).tif                (100)                         
 DeCotiis,        matched  DeCotiis_Mich…  100    Michael_DeCot…  multiple_files
 Michael R.                                       (100)                         
@@ -432,9 +433,8 @@ Pears, Robert    matched  Pears_Robert.…  100    Robert          low_res
 Pepe, Donald M.  matched  Donald M.       100    Pepe,           multiple_files
                           Pepe.webp              donald.jpeg                   
                                                  (100)                         
-Perkins, Scott   matched  Scott           100    Cory            low_res       
-                          Perkins.jpeg           Atkins.WEBP                   
-                                                 (56.9)                        
+Perkins, Scott   matched  Scott           100    Scott Peck.jpg  low_res       
+                          Perkins.jpeg           (71.6)                        
 Perry, Marjorie  matched  Perry_Marjori…  100    Perry_Marjori…  multiple_files
                           (1).tif                (100)                         
 Phillips Smith,  matched  Jennifer        100    Tammy_Smith.j…  low_res       
@@ -507,13 +507,11 @@ W.                                               Souder.avif
                                                  (100)                         
 Panepinto Sr,    matched  Joe Panepino    100    -               low_res       
 Joseph A.                 Sr.jpg                                               
-Weiss, Evan      missing  -               -      Jaime           file_taken    
-                                                 Weiss.jpeg                    
-                                                 (74.7)                        
 Talvacchia,      matched  Talvacchia_Ni…  100    -               multiple_files
 Nicholas F.                                                      used_alternat…
-Tantleff, Debra  matched  tantleff,       100    -               multiple_files
-                          debra.webp                             used_alternat…
+Tantleff, Debra  matched  tantleff,       100    Debra           multiple_files
+                          debra.webp             Tantleff.jpeg   used_alternat…
+                                                 (100)                         
 Todd,            matched  Todd-Christop…  100    Christopher D.  multiple_files
 Christopher D.            (1).jpg                Todd.png (100)                
 Urgo, Jackie     matched  Jackie          100    David           low_res       
@@ -542,7 +540,6 @@ Witmondt, Eric   matched  Witmondt_Eric…  100    Eric            multiple_file
 Zucker, Ralph    matched  Zucker_Ralph_…  100    Ralph           multiple_files
                                                  Zucker.jpeg                   
                                                  (100)                         
-Zimmel, David M  missing  -               -      -                             
 Avanzato,        matched  Avanzato-Jord…  100    avanzano_jord…  low_res       
 Jordan                                           (91.8)          multiple_files
 Cocoziello,      matched  Alexander-Coc…  100    cocoziello_da…  missing_title 
@@ -552,52 +549,29 @@ Daniel                                           (86.6)
 Cocoziello,      matched  Peter           100    -               missing_title 
 Jr., Peter                Cocoziello                                           
                           Jr.jpg                                               
-Consiglio, Tom   missing  -               -      eugene-thomas…  file_taken    
-                                                 (65.2)                        
-Glasgow, Kelli   missing  -               -      -                             
-Kirkos, Jim      missing  -               -      Jamie           file_taken    
-                                                 Atkins.WEBP                   
-                                                 (64.7)                        
 Mandelbaum,      matched  Mandelbaum_Ra…  100    Mandelbaum_Da…  low_res       
 Raphael                                          (78.7)                        
 Oropeza, David   matched  david-oropeza…  100    Brogan_Dave.t…  low_res       
                                                  (63.7)                        
 Panepinto, Jr.,  matched  Panepinto_Joe…  99.6   Santos_Jorge_…  low_res       
 Joseph A.                                        (60.5)                        
-Peck, Scott      missing  -               -      Scott           file_taken    
-                                                 Perkins.jpeg                  
-                                                 (71.6)                        
-Pine, Greg       missing  -               -      -                             
-Rosato, William  review   Procida_Billy…  63.1   Hanson_Willia…                
-                                                 (57.8)                        
+Pine, Greg       matched  Greg Pine.jpg   100    Tim             low_res       
+                                                 Greiner.webp                  
+                                                 (57.9)                        
 Rosenblatt,      matched  Rosenblatt_Ha…  100    Mark            low_res       
 Harvey                                           Rosenberg, DO,                
                                                  MBA, FACEP,                   
                                                  FAAHPM  _.jpg                 
                                                  (59)                          
-Sabato, Greg     missing  -               -      Jorge           file_taken    
-                                                 Santos.jpeg                   
-                                                 (60)                          
-Schefler, Todd   missing  -               -      Todd-Christop…  file_taken    
-                                                 (1).jpg (62.6)                
-Schwager, Lara   missing  -               -      Jonathan        file_taken    
-J.                                               Schwartz.webp                 
-                                                 (61.7)                        
-Tragash, Steve   missing  -               -      -                             
+Tragash, Steve   matched  Steve           100    Stephen         low_res       
+                          Tragash.jpg            Cassidy.JPG                   
+                                                 (52.6)                        
 Vasil, Jessica   matched  JESSICA-VASIL…  100    JESSICA-VASIL…  multiple_files
                           (1).webp               (100)                         
 Walters, Ed      matched  Walters_Ed-co…  100    walter-sierot…  low_res       
                                                  (79.3)                        
-Whitmer, Brian   missing  -               -      Brian           file_taken    
-                                                 Cheripka.avif                 
-                                                 (61.6)                        
-Wilson, Brian    review   win25_socialp…  61.3   Bridget B.      ambiguous_file
-                                                 Wilcox.jpeg     close_runner_…
-                                                 (66.7)                        
 Zuckerman,       matched  zuckerman_and…  100    Merin_Andrew.…  low_res       
 Andrew                                           (63.9)                        
-Farias, Rose     review   Joshusa         62.9   Baraka_Ras_po…  ambiguous_file
-                          Baris.jpeg             (63.4)          close_runner_…
 Unused files: 1635434239424.jpeg, Abe Naparstek.jpeg, Adenah Bayoh.jpeg, 
 Alberto Garofalo.jpeg, Alex-Motiuk-800x533.jpg.webp, Alex-Motiuk.jpg.webp, 
 Allen-Popowitz-Brach-Eichler.webp, amy grant 11172025.jpg, 

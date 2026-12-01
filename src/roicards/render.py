@@ -51,7 +51,7 @@ def output_filename(person: Person, image_label: str) -> str:
     clean = "".join(ch for ch in clean if ch not in FILENAME_REMOVE)
     clean = re.sub(r"\s+", " ", clean).strip()
     if clean != stem:
-        log.info("Filename adjusted: %r -> %r", stem, clean)
+        log.debug("Filename adjusted: %r -> %r", stem, clean)
     return clean + ".png"
 
 

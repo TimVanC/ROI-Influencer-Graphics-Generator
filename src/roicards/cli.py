@@ -150,6 +150,51 @@ def preview(
         console.print(f"Compare:   [bold]{sheet_path}[/bold]")
 
 
+@app.command()
+def group(
+    list_dir: Path = typer.Argument(..., help="List folder, e.g. lists/real-estate-2026"),
+    ranges: list[str] = typer.Argument(..., help="Alphabetical ranges by last name, e.g. A-D F-L M-R S-Z"),
+) -> None:
+    """Copy rendered cards into output/groups/<range>/ by last-name initial. output/ stays the master."""
+    from .data import load_people
+    from .match import fold
+    from .render import output_filename
+
+    cfg = _load(list_dir)
+    people = load_people(cfg.list_dir / "people.csv")
+    spans = []
+    for r in ranges:
+        a, _, b = r.upper().partition("-")
+        spans.append((r.upper(), a, b or a))
+
+    groups_dir = cfg.output.dir / "groups"
+    if groups_dir.exists():
+        shutil.rmtree(groups_dir)
+    counts = {name: 0 for name, _, _ in spans}
+    unplaced, missing = [], []
+    for person in people:
+        initial = fold(person.last_name)[:1].upper()
+        target = next((name for name, a, b in spans if a <= initial <= b), None)
+        if target is None:
+            unplaced.append(person.key)
+            continue
+        src = cfg.output.dir / output_filename(person, cfg.image_label)
+        if not src.exists():
+            missing.append(person.key)
+            continue
+        (groups_dir / target).mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, groups_dir / target / src.name)
+        counts[target] += 1
+
+    for name, n in counts.items():
+        console.print(f"  {name:<6} {n:>4} cards  -> {groups_dir / name}")
+    console.print(f"{sum(counts.values())} of {len(people)} cards copied; master copy untouched in {cfg.output.dir}")
+    if unplaced:
+        console.print(f"[yellow]Not in any range: {', '.join(unplaced)}[/yellow]")
+    if missing:
+        console.print(f"[yellow]No rendered card yet: {', '.join(missing)}[/yellow]")
+
+
 TEMPLATE_LIST = Path(__file__).resolve().parents[2] / "lists" / "real-estate-2026"
 
 
