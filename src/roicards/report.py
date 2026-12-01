@@ -25,7 +25,7 @@ FLAG_HELP = {
     "missing_title": "no Title in people.csv",
     "missing_company": "no Company in people.csv",
     "multiple_files": "other unused files also look like this person; check the right one was picked",
-    "used_alternative": "the best-scoring file could not be read; rendered from the next one",
+    "used_alternative": "rendered from one of the other files (the first was unreadable or lower-res)",
     "render_error": "no readable headshot; see the log",
     "slug_collision": "filename is a substring of another person's (importer may mix them up)",
 }

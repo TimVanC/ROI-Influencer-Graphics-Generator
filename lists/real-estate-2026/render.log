@@ -123,38 +123,32 @@ INFO     Filename adjusted: 'Schwager, Lara J. - ROI Influencers Real Estate
          2026' -> 'Schwager, Lara J - ROI Influencers Real Estate 2026'        
 WARNING  background.png is 768x500, smaller than the 1536x1000 render size.    
          Export it from Canva at 2x for crisp output.                          
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000016A56F13C30, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796161576.000176   17980 inference_runner_litert.cc:1433] Input tensor memory is not aligned according to LiteRt's memory alignment requirements. Reallocating memory and copying data.
 WARNING  Garcia, Sal: can't read Garcia_Sal_silo.tif (cannot identify image    
          file 'C:\\Users\\timmy\\OneDrive\\Desktop\\Programs\\ROI Influencer   
          Graphics                                                              
          Generator\\lists\\real-estate-2026\\headshots\\Garcia_Sal_silo.tif')  
-INFO: [environment.cc:36] Creating LiteRT environment with options
-INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000012520DFEC00, name=CpuAccelerator
-INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
-INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
-INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
-Rendering Farias, Rose                 ------------------------ 220/220 0:00:15
+Rendering Farias, Rose                 ------------------------ 220/220 0:00:20
 14 people skipped (no headshot)
 234 people: 216 matched, 4 review, 14 missing, 184 orphan files, 220 rendered, 
-202 flagged
+169 flagged
 Person           Status   Headshot        Score  Runner-up       Flags         
-Abouzied,        matched  Abouzied_Sher…  100    Sherif          low_res       
-Sherif                                           Abouzied.jpeg   multiple_files
+Abouzied,        matched  Abouzied_Sher…  100    Sherif          multiple_files
+Sherif                                           Abouzied.jpeg                 
                                                  (100)                         
 Alderiso, Rich   matched  Alderiso_Rich…  100    Rich            multiple_files
                                                  Alderiso.jpeg                 
                                                  (100)                         
-Atkins, Andrew   matched  Andrew Atkins   100    Drew+Atkins.w…  low_res       
-                          (1).WEBP               (100)           multiple_files
-Atkins, Charles  matched  Charles         100    Chick Atkins    low_res       
-"Chick"                   _Chick_                Final.jpg       multiple_files
-                          Atkins.jpg             (97.1)                        
-Atkins, Cory     matched  Cory            100    Robert E        low_res       
-                          Atkins.WEBP            Atkins.WEBP                   
-                                                 (79.5)                        
-Atkins, Jamie    matched  Jamie           100    Charles         low_res       
-                          Atkins.WEBP            _Chick_                       
-                                                 Atkins.jpg                    
-                                                 (82.1)                        
+Atkins, Andrew   matched  Andrew Atkins   100    Drew+Atkins.w…  multiple_files
+                          (1).WEBP               (100)                         
+Atkins, Charles  matched  Chick Atkins    100    -               multiple_files
+"Chick"                   Final.jpg                              used_alternat…
 Atkins, Robert   matched  Robert E        100    Cory            low_res       
 E.                        Atkins.WEBP            Atkins.WEBP                   
                                                  (81.1)                        
@@ -171,22 +165,17 @@ Barry, David     matched  Barry_David.t…  100    David Barry     multiple_file
                                                  Dinner                        
                                                  2017.jpeg                     
                                                  (100)                         
-Barry, Michael   matched  Michael Barry   100    David Barry     low_res       
-                          480x720.jpeg           Headshot - JJ                 
-                                                 Dinner                        
-                                                 2017.jpeg                     
-                                                 (77.8)                        
-Bayoh, Adenah    matched  Bayoh_Adenah.…  100    Adenah          low_res       
-                                                 Bayoh.jpeg      multiple_files
+Bayoh, Adenah    matched  Bayoh_Adenah.…  100    Adenah          multiple_files
+                                                 Bayoh.jpeg                    
                                                  (100)                         
-Bergstein,       matched  bergstein,      100    Lance           low_res       
-Lance                     Lance.jpeg             Bergstein.jpeg  multiple_files
+Bergstein,       matched  bergstein,      100    Lance           multiple_files
+Lance                     Lance.jpeg             Bergstein.jpeg                
                                                  (100)                         
 Berkey, Mitch    matched  Berkey_Mitche…  100    Mitch           multiple_files
                                                  Berkey.jpeg                   
                                                  (100)                         
-Bernhaut, David  matched  Bernhaut_Davi…  100    david-bernhau…  low_res       
-                                                 (100)           multiple_files
+Bernhaut, David  matched  Bernhaut_Davi…  100    david-bernhau…  multiple_files
+                                                 (100)                         
 Boraie, Omar     matched  Boraie_Omar.t…  100    Omar            low_res       
                                                  Boraie.jpeg     multiple_files
                                                  (100)                         
@@ -195,48 +184,35 @@ Boraie, Sam      matched  Boraie_Sam_SM…  100    Sam Boraie.jpg  multiple_file
 Boraie, Wasseem  matched  Boraie_Wassee…  100    Wasseem         multiple_files
                                                  Boraie.jpeg                   
                                                  (100)                         
-Brockmeier,      matched  Reid            100    Tim             low_res       
-Reid                      Brockmeier.jp…         Greiner.webp                  
-                                                 (58.3)                        
 Brogan, Dave     matched  Brogan_Dave.t…  100    Dave            multiple_files
                                                  Brogan.jpeg                   
                                                  (100)                         
 Bronsnick,       matched  Bronsnick_Pet…  100    Peter           multiple_files
 Peter                                            Bronsnick.jpeg                
                                                  (100)                         
-Brophy, Eric     matched  Eric            100    chris-murphy-…  low_res       
-                          Brophy.jpeg            (59.3)                        
-Brunelli,        matched  Danielle R.     100    Richard J.      low_res       
-Danielle R.               Brunelli.jpeg          Brunelli.jpeg                 
-                                                 (81.9)                        
-Brunelli,        matched  Richard J.      100    Danielle R.     low_res       
-Richard J.                Brunelli.jpeg          Brunelli.jpeg                 
-                                                 (88.5)                        
-Burton, Charles  matched  burton,         100    Charles         low_res       
-                          charles.jpeg           Burton.jpeg     multiple_files
+Burton, Charles  matched  burton,         100    Charles         multiple_files
+                          charles.jpeg           Burton.jpeg                   
                                                  (100)                         
 Busson, Arki     matched  hedge-fund-ma…  100    Arki            low_res       
                                                  Busson.jpeg     multiple_files
                                                  (100)                         
-Button, Becky    matched  Button_Becky_…  100    becky-button-…  low_res       
-                                                 (100)           multiple_files
+Button, Becky    matched  becky-button-…  100    -               multiple_files
+                                                                 used_alternat…
 Cahill, Jim      matched  Cahill_Jim.tif  100    Jim             multiple_files
                                                  Cahill.webp                   
                                                  (100)                         
 Cain, Elizabeth  matched  Cain_Elizabet…  100    Elizabeth       multiple_files
                                                  Cain.webp                     
                                                  (100)                         
-Cangelosi,       matched  Cangelosi_Nic…  99.6   Nick            low_res       
-Nicholas                                         Cangelosi.jpeg  multiple_files
+Cangelosi,       matched  Cangelosi_Nic…  99.6   Nick            multiple_files
+Nicholas                                         Cangelosi.jpeg                
                                                  (98.2)                        
-Carstarphen,     matched  Carstarphen_V…  100    Vic             low_res       
-Vic                                              Carstarphen.j…  multiple_files
+Carstarphen,     matched  Carstarphen_V…  100    Vic             multiple_files
+Vic                                              Carstarphen.j…                
                                                  (100)                         
 Casiello,        matched  Casiello_Moni…  100    Monica          multiple_files
 Monica                    _SM.tif                Casiello.jpeg                 
                                                  (100)                         
-Chapin, Sam      matched  Sam Chapin.png  100    Cain_Elizabet…  low_res       
-                                                 (78.2)                        
 Cheripka, Brian  matched  Cheripka_Bria…  100    Brian           multiple_files
                                                  Cheripka.avif                 
                                                  (100)                         
@@ -245,11 +221,11 @@ Peter                     Cocoziello.jp…         (80.9)          low_res
 Cohen, Edwin H.  matched  Cohen_Ed.tif    100    Edwin H.        multiple_files
                                                  Cohen.jpeg                    
                                                  (100)                         
-Coiley,          matched  Coiley_Christ…  100    Christopher     low_res       
-Christopher                                      Coiley.jpeg     multiple_files
+Coiley,          matched  Coiley_Christ…  100    Christopher     multiple_files
+Christopher                                      Coiley.jpeg                   
                                                  (100)                         
-Connell, Shane   matched  Connell_Shane…  100    Shane           low_res       
-                                                 Connell.jpeg    multiple_files
+Connell, Shane   matched  Connell_Shane…  100    Shane           multiple_files
+                                                 Connell.jpeg                  
                                                  (100)                         
 Coscia, Anthony  matched  Anthony R.      100    Coscia_Tony_S…  multiple_files
 R.                        Coscia.jpeg            (97.9)                        
@@ -259,25 +235,21 @@ Deidre                    Crockett.png           12.2024.jpg
 Cruz, Jose R.    matched  Cruz_Jose_SM.…  100    Jose R.         multiple_files
                                                  Cruz.webp                     
                                                  (100)                         
-Curtis, Stacie   matched  Curtis_Stacie…  100    Stacie          low_res       
-                                                 Curtis.jpeg     multiple_files
+Curtis, Stacie   matched  Curtis_Stacie…  100    Stacie          multiple_files
+                                                 Curtis.jpeg                   
                                                  (100)                         
 Dahms, Gary      matched  Dahms_Gary_21…  100    Gary            multiple_files
                                                  Dahms.jpeg                    
                                                  (100)                         
-Danzig, Stan     matched  Stan            100    Loughlin_Dan.…  low_res       
-                          Danzig.jpeg            (62.9)                        
 Davis, Morris    matched  Davis_Morris_…  100    Davis_Morris_…  multiple_files
                           (1).tif                (100)                         
-DeCotiis,        matched  DeCotiis_Mich…  100    Michael_DeCot…  low_res       
-Michael R.                                       (100)           multiple_files
-DeLorenzo,       matched  DeLorenzo_Chr…  100    Chris_DeLoren…  low_res       
-Chris                                            (100)           multiple_files
-DeMarco,         matched  DeMarco_Micha…  100    Mike            low_res       
-Michael J.                                       DeMarco.JPG     multiple_files
-                                                 (98.1)                        
-DeMatteis,       matched  david-dematte…  100    morris-a-davi…  low_res       
-David                                            (64.6)                        
+DeCotiis,        matched  DeCotiis_Mich…  100    Michael_DeCot…  multiple_files
+Michael R.                                       (100)                         
+DeLorenzo,       matched  DeLorenzo_Chr…  100    Chris_DeLoren…  multiple_files
+Chris                                            (100)                         
+DeMarco,         matched  Mike            100    -               low_res       
+Michael J.                DeMarco.JPG                            multiple_files
+                                                                 used_alternat…
 Denholtz,        matched  Steven          100    Steven          multiple_files
 Steven                    Denholtz Color         Denholtz.JPG                  
                           Headshot               (100)                         
@@ -301,8 +273,7 @@ Gabriel, Gary    matched  Gabriel_Gary.…  100    gary-gabriel_…  multiple_fi
 Galiano, Chris   matched  Galiano_Chris…  100    Chris           low_res       
                                                  Galiano.png     multiple_files
                                                  (100)                         
-Garcia, Sal      matched  Sal Garcia.jpg  100    Sal Garcia.jpg  low_res       
-                                                 (100)           multiple_files
+Garcia, Sal      matched  Sal Garcia.jpg  100    -               multiple_files
                                                                  used_alternat…
 Gardner, David   matched  Gardner_David…  100    David           multiple_files
                                                  Gardner.JPG                   
@@ -316,24 +287,18 @@ Alberto                                          Garofalo.jpeg
 Gerwitz,         matched  Gerwitz_Richa…  100    Richard         low_res       
 Richard                                          Gerwitz.jpeg    multiple_files
                                                  (100)                         
-Ghermezian, Don  matched  Don             100    Ghermazian_Do…  low_res       
-                          Ghermezian.av…         (93.2)          multiple_files
-Gianetti, Craig  matched  Craig           100    Francis         low_res       
-M.                        Gianetti.png           Giantomasi.JPG                
-                                                 (61.4)                        
-Giantomasi,      matched  Francis         100    Giantomasi_Fr…  low_res       
-Francis                   Giantomasi.JPG         (98)            multiple_files
+Ghermezian, Don  matched  Don             100    Ghermazian_Do…  multiple_files
+                          Ghermezian.av…         (93.2)                        
+Giantomasi,      matched  Francis         100    Giantomasi_Fr…  multiple_files
+Francis                   Giantomasi.JPG         (98)                          
 Gockel, David    matched  Gockel_David.…  100    Dave-Gockel-2…  multiple_files
                                                  (98.6)                        
-Goldsmith,       matched  Robert S.       100    Goldsmith_Bob…  low_res       
-Robert S.                 Goldsmith.jpeg         (99.2)          multiple_files
-Gonchar, Meryl   matched  Meryl           100    Chris           low_res       
-A.G.                      Gonchar.jpg            Maher.jpeg                    
-                                                 (54.3)                        
-Greek, David     matched  Greek_David_2…  100    greek-david-4…  low_res       
-                                                 (100)           multiple_files
-Greek, Frank     matched  Greek_Frank.t…  100    Frank-Greek.j…  low_res       
-                                                 (100)           multiple_files
+Goldsmith,       matched  Goldsmith_Bob…  100    -               multiple_files
+Robert S.                                                        used_alternat…
+Greek, David     matched  Greek_David_2…  100    greek-david-4…  multiple_files
+                                                 (100)                         
+Greek, Frank     matched  Greek_Frank.t…  100    Frank-Greek.j…  multiple_files
+                                                 (100)                         
 Greif, Jeffrey   matched  Greif_Jeffrey…  100    Jeffrey         multiple_files
                                                  Greif.jpeg                    
                                                  (100)                         
@@ -342,8 +307,8 @@ Hall, Bernel     matched  Hall_Bernel_N…  100    Bernel-Hall-0…  multiple_fi
 Hanson, William  matched  Hanson_Willia…  100    William         multiple_files
 C.                                               Hanson.jpg                    
                                                  (100)                         
-Harding,         matched  Harding_Matth…  100    Matthew K.      low_res       
-Matthew K.                                       Harding.jpeg    multiple_files
+Harding,         matched  Harding_Matth…  100    Matthew K.      multiple_files
+Matthew K.                                       Harding.jpeg                  
                                                  (100)                         
 Horning, Randy   matched  Horning_Randy…  100    Randy           multiple_files
                                                  Horning.jpeg                  
@@ -353,46 +318,34 @@ James E. Hanson           Hanson II_.jpg         (98)
 Inglesino, John  matched  John            100    Joseph          low_res       
 P.                        Inglesino.png          Jingoli,                      
                                                  Jr..png (61.7)                
-Josephson, Paul  matched  Josephson_Pau…  100    Paul            low_res       
-                                                 Josephson.jpeg  multiple_files
+Josephson, Paul  matched  Josephson_Pau…  100    Paul            multiple_files
+                                                 Josephson.jpeg                
                                                  (100)                         
-Donnelly Jr,     matched  Robert          100    Donnelly_Ed     low_res       
-Robert                    Donnelly               (1).tif (98.9)  multiple_files
+Donnelly Jr,     matched  Robert          100    Donnelly_Ed     multiple_files
+Robert                    Donnelly               (1).tif (98.9)                
                           Jr.webp                                              
-Jingoli Jr.,     matched  Joseph          100    Joel-Bergstei…  low_res       
-Joseph                    Jingoli,               (63.9)                        
-                          Jr..png                                              
-Moore Jr.,       matched  Lauren H.       100    Warren_E._Moo…  low_res       
-Lauren H.                 Moore,                 (88.2)          multiple_files
-                          Jr..jpeg                                             
+Moore Jr.,       matched  Warren_E._Moo…  100    -               low_res       
+Lauren H.                                                        multiple_files
+                                                                 used_alternat…
 Racioppi Jr,     matched  Racioppi-2022…  100    Nicholas        multiple_files
 Nicholas                                         Racioppi,                     
 Racioppi,                                        Jr..webp (100)                
-Jumani, Sonny    matched  Sonny           100    pierson,        low_res       
-                          Jumani.jpeg            jason.avif                    
-                                                 (57)                          
-Kasabach, Peter  matched  Kasabach_Pete…  100    Peter           low_res       
-                                                 Kasabach.jpeg   multiple_files
+Kasabach, Peter  matched  Kasabach_Pete…  100    Peter           multiple_files
+                                                 Kasabach.jpeg                 
                                                  (100)                         
-Kelly, Taiisa    matched  Taiisa          100    Joseph          low_res       
-                          Kelly.JPG              Kelley.jpeg                   
-                                                 (65.4)                        
 Kennedy, Dan     matched  Kennedy_Dan.t…  100    kennedy-dan-4…  multiple_files
                                                  (100)                         
-Kimmerle,        matched  Kimmerle_Geor…  100    George          low_res       
-George                                           Kimmerle.webp   multiple_files
+Kimmerle,        matched  Kimmerle_Geor…  100    George          multiple_files
+George                                           Kimmerle.webp                 
                                                  (100)                         
 Klausner, Bob    matched  klausner_robe…  99.1   Nicole-Kushne…  low_res       
                                                  (65.3)                        
-Knee, David      matched  Knee_David.tif  100    David           low_res       
-                                                 Knee.webp       multiple_files
+Knee, David      matched  Knee_David.tif  100    David           multiple_files
+                                                 Knee.webp                     
                                                  (100)                         
-Kushner, Murray  matched  Kushner_Murra…  100    Murray          low_res       
-                                                 Kushner.webp    multiple_files
+Kushner, Murray  matched  Kushner_Murra…  100    Murray          multiple_files
+                                                 Kushner.webp                  
                                                  (100)                         
-Kushner Meyer,   matched  Nicole-Kushne…  100    Charles         low_res       
-Nicole                                           Kushner.jpeg                  
-                                                 (81.7)                        
 Lalevee, Greg    matched  Lalevee_Greg_…  100    Greg            multiple_files
                           (1).tif                Lalevee.jpeg                  
                                                  (100)                         
@@ -402,30 +355,21 @@ A.                                               LaRossa.jpeg
 LeFrak, Jamie    matched  Lefrak_Jamie.…  100    Jamie           multiple_files
                                                  LeFrak.jpg                    
                                                  (100)                         
-Levenson, Mark   matched  Mark S.         100    Steven          low_res       
-S.                        Levenson.jpeg          Mlenak.jpg                    
-                                                 (58.6)                        
-Lissner, Mindy   matched  Mindy           100    David_Sanzari…  low_res       
-                          Lissner.webp           (60.1)                        
-Lizura, Tim      matched  Tim             100    Sullivan_Tim.…  low_res       
-                          Lizura.jpeg            (62.8)                        
 Lizzack, Darren  matched  Lizzack_Darre…  100    Darren          multiple_files
                                                  Lizzack.jpeg                  
                                                  (100)                         
-Loughlin, Dan    matched  Loughlin_Dan.…  100    Dan             low_res       
-                                                 Loughlin.webp   multiple_files
+Loughlin, Dan    matched  Loughlin_Dan.…  100    Dan             multiple_files
+                                                 Loughlin.webp                 
                                                  (100)                         
-Machemer, Clark  matched  Machemer_Clar…  100    Clark           low_res       
-                                                 Machemer.jpeg   multiple_files
+Machemer, Clark  matched  Machemer_Clar…  100    Clark           multiple_files
+                                                 Machemer.jpeg                 
                                                  (100)                         
 Maher,           matched  Maher_Christo…  100    Chris           multiple_files
 Christopher                                      Maher.jpeg                    
                                                  (97.9)                        
-Mandelbaum,      matched  Mandelbaum_Da…  100    David           low_res       
-David                                            Mandelbaum.we…  multiple_files
+Mandelbaum,      matched  Mandelbaum_Da…  100    David           multiple_files
+David                                            Mandelbaum.we…                
                                                  (100)                         
-Marchetto, Dean  matched  Dean            100    DeMarco_Micha…  low_res       
-                          Marchetto.jpeg         (60.9)                        
 Markwith,        matched  markwith.jpeg   100    Sandee          low_res       
 Sandee                                           Markwith.jpeg   multiple_files
                                                  (100)                         
@@ -433,25 +377,21 @@ Mazawey          matched  mazawey_jenni…  100    Jennifer        low_res
 Vinosky,                                         Mazawey         multiple_files
 Jennifer                                         Vinosky.jpeg                  
                                                  (100)                         
-McCann, W.       matched  W. Nevins       100    Calvin W.       low_res       
-Nevins                    McCann.png             Souder.avif                   
-                                                 (57)                          
-Merin, Andy      matched  andy-merin.jp…  100    Merin_Andrew.…  low_res       
-                                                 (99.4)          multiple_files
+Merin, Andy      matched  andy-merin.jp…  100    Merin_Andrew.…  multiple_files
+                                                 (99.4)                        
 Milanaik, Jeff   matched  Milanaik_Jeff…  100    Jeff            multiple_files
                                                  Milanaik.jpeg                 
                                                  (100)                         
 Milano, Gus      matched  Milano_Gus_23…  100    Gus             multiple_files
                                                  Milano.jpeg                   
                                                  (100)                         
-Minno, David J   matched  Minno_David.t…  100    David           low_res       
-                                                 Minno.jpg       multiple_files
-                                                 (100)                         
+Minno, David J   matched  David           100    -               multiple_files
+                          Minno.jpg                              used_alternat…
 Mlenak, Steven   matched  Mlenak_Steve.…  100    Steven          multiple_files
 G.                                               Mlenak.jpg                    
                                                  (100)                         
-Monahan, Tom     matched  Monahan_Thoma…  99     thomas-monaha…  low_res       
-                                                 (98.1)          multiple_files
+Monahan, Tom     matched  Monahan_Thoma…  99     thomas-monaha…  multiple_files
+                                                 (98.1)                        
 Morris, Jack     matched  Jack-Morris.j…  100    morris-a-davi…  low_res       
                                                  (80.2)                        
 Myers, Vincent   matched  Myers_Vincent…  100    Vince           multiple_files
@@ -463,8 +403,8 @@ Naparstek, Abe   matched  Naparstek_Abe…  100    Abe             multiple_file
 Nascimento,      matched  Melissa         100    Jaime           low_res       
 Melissa                   Nascimento.JPG         Weiss.jpeg                    
                                                  (58.2)                        
-Neuer, Jeremy    matched  Neuer_Jeremy_…  100    Jeremy          low_res       
-                                                 Neuer.webp      multiple_files
+Neuer, Jeremy    matched  Neuer_Jeremy_…  100    Jeremy          multiple_files
+                                                 Neuer.webp                    
                                                  (100)                         
 Nissim, Jules    matched  Nissim_Jules.…  100    Jules           multiple_files
                                                  Nissim.jpeg                   
@@ -483,14 +423,14 @@ Paladino,        matched  Paladino_Chri…  100    Christopher-P…  multiple_fi
 Christopher                                      (100)                         
 Paolino, Eugene  matched  Eugene T.       100    eugene-thomas…  multiple_files
 T.                        Paolino.png            (100)                         
-Patel, Dipal     matched  Patel_Dipal.t…  100    Dipal           low_res       
-                                                 Patel.jpeg      multiple_files
+Patel, Dipal     matched  Patel_Dipal.t…  100    Dipal           multiple_files
+                                                 Patel.jpeg                    
                                                  (100)                         
 Pears, Robert    matched  Pears_Robert.…  100    Robert          low_res       
                                                  Pears.jpeg      multi_face    
                                                  (100)           multiple_files
-Pepe, Donald M.  matched  Donald M.       100    Pepe,           low_res       
-                          Pepe.webp              donald.jpeg     multiple_files
+Pepe, Donald M.  matched  Donald M.       100    Pepe,           multiple_files
+                          Pepe.webp              donald.jpeg                   
                                                  (100)                         
 Perkins, Scott   matched  Scott           100    Cory            low_res       
                           Perkins.jpeg           Atkins.WEBP                   
@@ -500,18 +440,16 @@ Perry, Marjorie  matched  Perry_Marjori…  100    Perry_Marjori…  multiple_fi
 Phillips Smith,  matched  Jennifer        100    Tammy_Smith.j…  low_res       
 Jennifer                  Phillips               (68.1)                        
                           Smith.jpeg                                           
-Pierson, Jason   matched  pierson,        100    Jason           low_res       
-                          jason.avif             Pierson.avif    multiple_files
+Pierson, Jason   matched  pierson,        100    Jason           multiple_files
+                          jason.avif             Pierson.avif                  
                                                  (100)                         
-Pizzillo,        matched  Pizzillo_Gera…  100    gerard-d-pizz…  low_res       
-Gerard D.                                        (100)           multiple_files
+Pizzillo,        matched  Pizzillo_Gera…  100    gerard-d-pizz…  multiple_files
+Gerard D.                                        (100)                         
 Popowitz, Allen  matched  Popowitz_Alle…  100    Allen-Popowit…  multiple_files
 J.                                               (100)                         
 Pozycki, Steve   matched  Pozycki_Steve…  100    Steve J.        multiple_files
 J.                                               Pozycki.jpeg                  
                                                  (100)                         
-Profeta, Paul    matched  Paul V.         100    klausner_robe…  low_res       
-V.                        Profeta.jpeg           (58.7)                        
 Pucci, Jason A.  matched  Pucci_Jason.t…  100    Jason A.        multiple_files
                                                  Pucci.jpeg                    
                                                  (100)                         
@@ -525,8 +463,8 @@ Russo, Edward    matched  Ed-Russo-Head…  99.2   Ed-Russo-Resi…  multiple_fi
                                                  (97.8)                        
 Sacro, Mike      matched  Sacro_Mike.tif  100    Mike-Sacro.jp…  multiple_files
                                                  (100)                         
-Santos, Jorge    matched  Santos_Jorge_…  100    Jorge           low_res       
-                                                 Santos.jpeg     multiple_files
+Santos, Jorge    matched  Santos_Jorge_…  100    Jorge           multiple_files
+                                                 Santos.jpeg                   
                                                  (100)                         
 Sanzari, David   matched  Sanzari_David…  100    David_Sanzari…  multiple_files
                                                  (100)                         
@@ -540,53 +478,41 @@ Nancy                     Schneeloch.JPG         (52.4)
 Schreiber, John  matched  Schreiber_Joh…  100    John            multiple_files
                                                  Schreiber.jpeg                
                                                  (100)                         
-Schultz,         matched  Jonathan        100    Jonathan        low_res       
-Jonathan                  Schultz.jpeg           Schwartz.webp                 
-                                                 (78.5)                        
 Schwartz,        matched  Jonathan        100    Jonathan        low_res       
 Jonathan                  Schwartz.webp          Schultz.jpeg                  
                                                  (78.5)                        
 Sciaretta,       matched  Richard         100    Gerwitz_Richa…  low_res       
 Richard                   Sciaretta.jpeg         (59.2)                        
-Shearer, Mark    matched  Shearer_mark.…  100    Mark            low_res       
-                                                 Shearer.jpeg    multiple_files
+Shearer, Mark    matched  Shearer_mark.…  100    Mark            multiple_files
+                                                 Shearer.jpeg                  
                                                  (100)                         
-Sica, Jeff       matched  Jeff Sica.jpeg  100    sica,           low_res       
-                                                 jeff.jpeg       multiple_files
-                                                 (100)                         
+Sica, Jeff       matched  sica,           100    -               low_res       
+                          jeff.jpeg                              multiple_files
+                                                                 used_alternat…
 Sierotko,        matched  Sierotko_Walt…  100    walter-sierot…  multiple_files
 Walter                                           (100)                         
-Silverstein,     matched  Ethan           100    ethan-silvers…  low_res       
-Ethan                     Silverstein.j…         (100)           multiple_files
+Silverstein,     matched  Ethan           100    ethan-silvers…  multiple_files
+Ethan                     Silverstein.j…         (100)                         
 Simson, David    matched  Simson_David.…  100    David           multiple_files
                                                  Simson.webp                   
                                                  (100)                         
-Smith, Tammy     matched  Tammy_Smith.j…  100    Tammy-Smith2-…  low_res       
-                                                 (100)           multiple_files
+Smith, Tammy     matched  Tammy_Smith.j…  100    Tammy-Smith2-…  multiple_files
+                                                 (100)                         
 Sommer, Michael  matched  Sommer_Michae…  100    Michael         multiple_files
                                                  Sommer.jpeg                   
                                                  (100)                         
-Souder, Calvin   matched  Souder_Calvin…  100    Calvin W.       low_res       
-W.                                               Souder.avif     multiple_files
+Souder, Calvin   matched  Souder_Calvin…  100    Calvin W.       multiple_files
+W.                                               Souder.avif                   
                                                  (100)                         
 Sr., Joseph A.   missing  -               -      -                             
 Panepinto,                                                                     
-Suarez,          matched  Jacquelyn A.    100    John-Saraceno…  low_res       
-Jacquelyn A.              Suarez.jpeg            (71)                          
-Sudler, Peter    matched  Peter-Sudler-…  100    Calvin W.       low_res       
-D.                                               Souder.avif                   
-                                                 (66.8)                        
 Weiss, Evan      missing  -               -      Jaime           file_taken    
                                                  Weiss.jpeg                    
                                                  (74.7)                        
-Talvacchia,      matched  Nicholas F.     100    Talvacchia_Ni…  low_res       
-Nicholas F.               Talvacchia.png         (99.6)          multiple_files
-Tantleff, Debra  matched  Tantleff_Deb.…  100    tantleff,       low_res       
-                                                 debra.webp      multiple_files
-                                                 (100)                         
-Taylor, Joseph   matched  Joseph S.       100    Paul            low_res       
-S.                        Taylor.webp            Josephson.jpeg                
-                                                 (55.3)                        
+Talvacchia,      matched  Talvacchia_Ni…  100    -               multiple_files
+Nicholas F.                                                      used_alternat…
+Tantleff, Debra  matched  tantleff,       100    -               multiple_files
+                          debra.webp                             used_alternat…
 Todd,            matched  Todd-Christop…  100    Christopher D.  multiple_files
 Christopher D.            (1).jpg                Todd.png (100)                
 Urgo, Jackie     matched  Jackie          100    David           low_res       
@@ -595,32 +521,23 @@ Urgo, Jackie     matched  Jackie          100    David           low_res
 Venezia,         matched  Venezia_Jeffr…  100    Jeffrey         multiple_files
 Jeffrey                                          Venezia.jpeg                  
                                                  (100)                         
-Villa, Marta     matched  Marta           100    Marco           low_res       
-                          Villa.webp             Villegas.jpeg                 
-                                                 (71.5)                        
 Villegas, Marco  matched  Marco           100    Marta           low_res       
                           Villegas.jpeg          Villa.webp                    
                                                  (71.5)                        
-Vitolo, Frank    matched  Frank J.        100    Garcia_Sal_si…  low_res       
-J.                        Vitolo.jpeg            (51.6)                        
 Waxman, Bill     matched  Bill            100    William         low_res       
                           Waxman.jpeg            Hanson.jpg                    
                                                  (64.7)                        
-Weiss, Jaime     matched  Weiss_Jaime.t…  100    Jaime           low_res       
-                                                 Weiss.jpeg      multiple_files
+Weiss, Jaime     matched  Weiss_Jaime.t…  100    Jaime           multiple_files
+                                                 Weiss.jpeg                    
                                                  (100)                         
-Wilf, Zygmunt    matched  zygmunt-wilf.…  100    Wilf_Zygi.tif   low_res       
-                                                 (99.3)          multiple_files
+Wilf, Zygmunt    matched  Wilf_Zygi.tif   100    -               multiple_files
+                                                                 used_alternat…
 Winokur, Mara    matched  Winokur_Mara.…  100    Mara            multiple_files
                                                  Winokur.jpeg                  
                                                  (100)                         
 Witmondt, Eric   matched  Witmondt_Eric…  100    Eric            multiple_files
                                                  Witmondt.jpeg                 
                                                  (100)                         
-Wolf, Jason      matched  Jason Wolf.png  100    David-Wolfe.j…  low_res       
-                                                 (65)                          
-Zangari, Ted     matched  Zangari-Ted.j…  100    Sanzari_David…  low_res       
-                                                 (65.9)                        
 Zucker, Ralph    matched  Zucker_Ralph_…  100    Ralph           multiple_files
                                                  Zucker.jpeg                   
                                                  (100)                         
@@ -629,28 +546,24 @@ Avanzato,        matched  Avanzato-Jord…  100    avanzano_jord…  low_res
 Jordan                                           (91.8)          multiple_files
 Cocoziello,      matched  Alexander-Coc…  100    cocoziello_da…  missing_title 
 Alexander                                        (82.6)                        
-Cocoziello,      matched  cocoziello_da…  100    Alexander-Coc…  low_res       
-Daniel                                           (86.6)          missing_title 
+Cocoziello,      matched  cocoziello_da…  100    Alexander-Coc…  missing_title 
+Daniel                                           (86.6)                        
 Cocoziello,      missing  -               -      Peter           file_taken    
 Jr., Peter                                       Cocoziello.jp…  missing_title 
                                                  (100)                         
 Consiglio, Tom   missing  -               -      eugene-thomas…  file_taken    
                                                  (65.2)                        
 Glasgow, Kelli   missing  -               -      -                             
-Jarvis, David    matched  Jarvis_David_…  100    morris-a-davi…  low_res       
-                                                 (74.7)                        
 Kirkos, Jim      missing  -               -      Jamie           file_taken    
                                                  Atkins.WEBP                   
                                                  (64.7)                        
-Lanne, Leslie    matched  Leslie Lanne    100    bergstein,      low_res       
-                          2025 no                Lance.jpeg                    
-                          background.png         (66.3)                        
 Mandelbaum,      matched  Mandelbaum_Ra…  100    Mandelbaum_Da…  low_res       
 Raphael                                          (78.7)                        
 Oropeza, David   matched  david-oropeza…  100    Brogan_Dave.t…  low_res       
                                                  (63.7)                        
-Panepinto, Jr.,  matched  Panepinto_Joe…  99.6   Joe Panepino    low_res       
-Joseph A.                                        Sr.jpg (94.2)   multiple_files
+Panepinto, Jr.,  matched  Joe Panepino    99.6   -               low_res       
+Joseph A.                 Sr.jpg                                 multiple_files
+                                                                 used_alternat…
 Peck, Scott      missing  -               -      Scott           file_taken    
                                                  Perkins.jpeg                  
                                                  (71.6)                        
@@ -671,8 +584,8 @@ Schwager, Lara   missing  -               -      Jonathan        file_taken
 J.                                               Schwartz.webp                 
                                                  (61.7)                        
 Tragash, Steve   missing  -               -      -                             
-Vasil, Jessica   matched  JESSICA-VASIL…  100    JESSICA-VASIL…  low_res       
-                          (1).webp               (100)           multiple_files
+Vasil, Jessica   matched  JESSICA-VASIL…  100    JESSICA-VASIL…  multiple_files
+                          (1).webp               (100)                         
 Walters, Ed      matched  Walters_Ed-co…  100    walter-sierot…  low_res       
                                                  (79.3)                        
 Whitmer, Brian   missing  -               -      Brian           file_taken    
@@ -680,14 +593,11 @@ Whitmer, Brian   missing  -               -      Brian           file_taken
                                                  (61.6)                        
 Wilson, Brian    review   win25_socialp…  61.3   Bridget B.      ambiguous_file
                                                  Wilcox.jpeg     close_runner_…
-                                                 (66.7)          low_res       
+                                                 (66.7)                        
 Zuckerman,       matched  zuckerman_and…  100    Merin_Andrew.…  low_res       
 Andrew                                           (63.9)                        
-Gerace, Kyle     matched  Kyle Gerace,    100    Kimmerle_Geor…  low_res       
-                          VP.jpg                 (61.7)                        
 Farias, Rose     review   Joshusa         62.9   Baraka_Ras_po…  ambiguous_file
                           Baris.jpeg             (63.4)          close_runner_…
-                                                                 low_res       
 Unused files: 1635434239424.jpeg, Abe Naparstek.jpeg, Adenah Bayoh.jpeg, 
 Alberto Garofalo.jpeg, Alex-Motiuk-800x533.jpg.webp, Alex-Motiuk.jpg.webp, 
 Allen-Popowitz-Brach-Eichler.webp, amy grant 11172025.jpg, 

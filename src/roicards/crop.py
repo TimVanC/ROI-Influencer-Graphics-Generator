@@ -119,6 +119,7 @@ class CropResult:
     flags: list[str] = field(default_factory=list)
     face: Box | None = None       # in source pixels
     crop_box: Box | None = None   # in source pixels
+    source_size: tuple[int, int] = (0, 0)  # crop size in source pixels, for the low_res check
     detector: str = ""
 
 
@@ -177,9 +178,8 @@ def crop_headshot(image: Image.Image, size: tuple[int, int], settings: Crop) -> 
         result.flags.append("crop_fallback")
 
     x, y, w, h = box
-    if w < size[0] or h < size[1]:
-        result.flags.append("low_res")
     result.crop_box = box
+    result.source_size = (w, h)
     result.image = image.crop((x, y, x + w, y + h)).resize(size, Image.Resampling.LANCZOS)
     return result
 
@@ -196,15 +196,23 @@ def file_hash(path: Path) -> str:
 
 def cached_crop(path: Path, size: tuple[int, int], settings: Crop, cache_dir: Path) -> CropResult:
     """crop_headshot with a disk cache (FR-2.6). Flags are stored alongside."""
-    key = f"{file_hash(path)}-{size[0]}x{size[1]}-{settings.face_height_ratio}-{settings.face_center_y}"
+    key = f"{file_hash(path)}-{size[0]}x{size[1]}-{settings.face_height_ratio}-{settings.face_center_y}-v2"
     png = cache_dir / f"{key}.png"
     meta = cache_dir / f"{key}.txt"
     if png.exists() and meta.exists():
-        flags = [f for f in meta.read_text().split() if f]
-        return CropResult(image=Image.open(png).convert("RGB"), flags=flags, detector="cache")
+        lines = meta.read_text().splitlines() + ["", ""]
+        w, h = (int(v) for v in lines[0].split())
+        flags = [f for f in lines[1].split() if f]
+        return CropResult(image=Image.open(png).convert("RGB"), flags=flags, source_size=(w, h), detector="cache")
 
     result = crop_headshot(load_image(path), size, settings)
     cache_dir.mkdir(parents=True, exist_ok=True)
     result.image.save(png)
-    meta.write_text(" ".join(result.flags))
+    meta.write_text(f"{result.source_size[0]} {result.source_size[1]}\n{' '.join(result.flags)}\n")
     return result
+
+
+def low_res(result: CropResult, export_size: tuple[int, int]) -> bool:
+    """FR-2.5: the source crop is smaller than the frame on the exported card."""
+    w, h = result.source_size
+    return w < export_size[0] or h < export_size[1]

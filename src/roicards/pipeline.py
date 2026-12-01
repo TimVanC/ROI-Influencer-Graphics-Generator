@@ -8,7 +8,7 @@ from rich.console import Console
 from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn, TimeElapsedColumn
 
 from .config import ListConfig
-from .crop import cached_crop, list_headshots
+from .crop import cached_crop, list_headshots, low_res
 from .data import Person, load_people
 from .match import load_overrides, match_people
 from .render import find_slug_collisions, output_filename, render_card
@@ -17,8 +17,8 @@ from .report import Row, print_summary, write_csv, write_html
 log = logging.getLogger(__name__)
 
 
-def frame_pixels(cfg: ListConfig) -> tuple[int, int]:
-    s, f = cfg.canvas.scale, cfg.photo_frame
+def frame_pixels(cfg: ListConfig, scale: int | None = None) -> tuple[int, int]:
+    s, f = (cfg.canvas.scale if scale is None else scale), cfg.photo_frame
     return round((f.x + f.w) * s) - round(f.x * s), round((f.y + f.h) * s) - round(f.y * s)
 
 
@@ -86,6 +86,7 @@ def _render_rows(cfg: ListConfig, console: Console, rows: list[Row], force: bool
     cfg.output.dir.mkdir(parents=True, exist_ok=True)
     cache = cfg.list_dir / ".cache" / "crops"
     size = frame_pixels(cfg)
+    export = frame_pixels(cfg, cfg.output.scale)
     todo = [r for r in rows if r.match.file]
     skipped = [r for r in rows if not r.match.file]
     for r in skipped:
@@ -105,9 +106,16 @@ def _render_rows(cfg: ListConfig, console: Console, rows: list[Row], force: bool
                 except Exception as e:
                     log.warning("%s: can't read %s (%s)", r.person.key, headshot.name, e)
                     continue
+                # Low-res pick with spare photos: use the sharpest one instead
+                if low_res(crop, export) and candidates[n + 1:]:
+                    best = max(_readable_crops(candidates[n:], size, cfg, cache), key=lambda hc: hc[1].source_size[0] * hc[1].source_size[1])
+                    if best[0] != headshot:
+                        headshot, crop, n = best[0], best[1], candidates.index(best[0])
                 rendered = render_card(cfg, r.person, crop.image)
                 rendered.image.save(out)
                 r.flags += crop.flags + rendered.flags
+                if low_res(crop, export):
+                    r.flags.append("low_res")
                 r.rendered = True
                 if n:
                     r.flags.append("used_alternative")
@@ -122,9 +130,20 @@ def _render_rows(cfg: ListConfig, console: Console, rows: list[Row], force: bool
         console.print(f"[yellow]{len(skipped)} people skipped (no headshot)[/yellow]")
 
 
+def _readable_crops(files, size, cfg, cache):
+    out = []
+    for f in files:
+        try:
+            out.append((f, cached_crop(f, size, cfg.crop, cache)))
+        except Exception:
+            continue
+    return out
+
+
 def render_one(cfg: ListConfig, person: Person, headshot: Path):
     """One card, crop cache included. Used by `preview`."""
     crop = cached_crop(headshot, frame_pixels(cfg), cfg.crop, cfg.list_dir / ".cache" / "crops")
     result = render_card(cfg, person, crop.image)
-    result.flags = sorted(set(result.flags + crop.flags))
+    extra = ["low_res"] if low_res(crop, frame_pixels(cfg, cfg.output.scale)) else []
+    result.flags = sorted(set(result.flags + crop.flags + extra))
     return result, crop

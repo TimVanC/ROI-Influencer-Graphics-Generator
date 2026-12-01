@@ -38,14 +38,15 @@ def test_crop_headshot_no_face_flags_fallback(monkeypatch):
     monkeypatch.setattr(crop, "detect_faces", lambda im: ([], "none"))
     r = crop.crop_headshot(Image.new("RGB", (150, 150), "white"), (200, 300), SETTINGS)
     assert r.image.size == (200, 300)
-    assert "crop_fallback" in r.flags and "low_res" in r.flags
+    assert "crop_fallback" in r.flags
+    assert r.source_size == (100, 150) and crop.low_res(r, (200, 300)) and not crop.low_res(r, (100, 150))
 
 
 def test_crop_headshot_multi_face_uses_largest(monkeypatch):
     monkeypatch.setattr(crop, "detect_faces", lambda im: ([(100, 100, 300, 300), (700, 100, 100, 100)], "test"))
     r = crop.crop_headshot(Image.new("RGB", (1000, 1000), "white"), (200, 300), SETTINGS)
     assert r.face == (100, 100, 300, 300)
-    assert "multi_face" in r.flags and "low_res" not in r.flags
+    assert "multi_face" in r.flags and not crop.low_res(r, (200, 300))
 
 
 def test_cached_crop_round_trip(tmp_path, monkeypatch):
@@ -57,6 +58,7 @@ def test_cached_crop_round_trip(tmp_path, monkeypatch):
     second = crop.cached_crop(src, (100, 150), SETTINGS, cache)
     assert first.detector == "none" and second.detector == "cache"
     assert second.flags == first.flags and second.image.size == (100, 150)
+    assert second.source_size == first.source_size
     assert len(list(cache.glob("*.png"))) == 1
 
 
