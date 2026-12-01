@@ -213,3 +213,8 @@ def test_same_name_twice_on_the_list_is_ambiguous(tmp_path):
     statuses = sorted(m.status for m in r.matches)
     assert statuses == ["missing", "review"]
     assert any("ambiguous_file" in m.flags for m in r.matches)
+
+
+def test_first_and_last_name_run_together():
+    assert s("Carl", "Goldberg", "CarlGoldberg_Web-scaled.webp", unique=False) == 100
+    assert s("Carl", "Goldberg", "goldbergcarl.jpg", unique=False) == 100

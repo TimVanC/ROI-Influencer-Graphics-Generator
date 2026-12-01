@@ -127,6 +127,8 @@ def score(person: Person, tokens: list[str], unique_last: bool) -> float:
     name_like = [t for t in tokens if len(t) > 2 and t not in last]  # tokens that could be a first name
 
     last_score = _best(tokens, last)
+    if any(t == f + ln or t == ln + f for f in first for ln in last for t in tokens):
+        return 100.0  # carlgoldberg / goldbergcarl as one token
     for ln in last:
         if len(ln) >= 4 and any(t.endswith(ln) and len(t) <= len(ln) + 2 for t in tokens):
             last_score = max(last_score, 95)  # jsmith, msmith
