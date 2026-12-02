@@ -168,10 +168,9 @@ def group(
         spans.append((r.upper(), a, b or a))
 
     groups_dir = cfg.output.dir / "groups"
-    if groups_dir.exists():
-        shutil.rmtree(groups_dir)
     counts = {name: 0 for name, _, _ in spans}
     unplaced, missing = [], []
+    wanted: set[Path] = set()
     for person in people:
         initial = fold(person.last_name)[:1].upper()
         target = next((name for name, a, b in spans if a <= initial <= b), None)
@@ -182,13 +181,26 @@ def group(
         if not src.exists():
             missing.append(person.key)
             continue
-        (groups_dir / target).mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, groups_dir / target / src.name)
+        dst = groups_dir / target / src.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        wanted.add(dst)
         counts[target] += 1
+
+    # Refresh in place rather than deleting the folders: Explorer/OneDrive on
+    # Windows often holds an open folder and makes rmtree fail.
+    stale = [p for p in groups_dir.rglob("*.png") if p not in wanted] if groups_dir.exists() else []
+    for p in stale:
+        p.unlink()
+    for d in sorted((d for d in groups_dir.glob("*") if d.is_dir()), reverse=True) if groups_dir.exists() else []:
+        if d.name not in counts and not any(d.iterdir()):
+            d.rmdir()
 
     for name, n in counts.items():
         console.print(f"  {name:<6} {n:>4} cards  -> {groups_dir / name}")
     console.print(f"{sum(counts.values())} of {len(people)} cards copied; master copy untouched in {cfg.output.dir}")
+    if stale:
+        console.print(f"Removed {len(stale)} stale card(s) from groups/")
     if unplaced:
         console.print(f"[yellow]Not in any range: {', '.join(unplaced)}[/yellow]")
     if missing:
