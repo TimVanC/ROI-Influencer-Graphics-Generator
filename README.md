@@ -99,7 +99,10 @@ uv run roicards preview lists/real-estate-2026 --first Tim --last "Van Cauwenber
 - `--compare` writes `output/preview_compare.png`: Canva | render | 50% blend |
   difference x4. Ghosting in the blend means misalignment.
 - Text `y` values are baselines. Long lines shrink 1 pt at a time to `min_size`,
-  then wrap onto two lines. Raise `min_size` to make lines wrap sooner.
+  then wrap onto two lines, pushing the lines below down; the name never moves.
+  Raise `min_size` to make lines wrap sooner. Real Estate 2026 uses 22 for the
+  name (shrink only, never wraps in practice) and 14 for position/company
+  (shrink a little, then wrap).
 
 Fonts in `fonts/`: `MontserratClassic-Bold.ttf` is Montserrat v6.002 Bold
 (Canva's "Montserrat Classic"); `Montserrat-Medium.ttf` is v7.222. SIL OFL.

@@ -216,8 +216,7 @@ def fit_line(label: str, text: str, line: TextLine, max_width: float, scale: int
 
 def layout_text(cfg: ListConfig, person: Person) -> list[tuple[FittedLine, list[float]]]:
     """Fit all three lines and return each with its baselines (1x units).
-    Extra wrapped lines push the lines below down; the whole block then shifts
-    up by half the added height so it stays balanced against the photo."""
+    The name stays put; a wrapped position pushes the company down one line."""
     t, s = cfg.text, cfg.canvas.scale
     fitted = [
         fit_line("name", person.display_name, t.name, t.max_width, s),
@@ -231,8 +230,6 @@ def layout_text(cfg: ListConfig, person: Person) -> list[tuple[FittedLine, list[
         baselines = [line.y + shift + i * step for i in range(len(fl.lines))]
         placed.append((fl, baselines))
         shift += step * (len(fl.lines) - 1)
-    if shift:
-        placed = [(fl, [b - shift / 2 for b in bs]) for fl, bs in placed]
     return placed
 
 

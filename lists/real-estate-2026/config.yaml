@@ -27,8 +27,8 @@ text:
   anchor_right_x: 469     # right edge of all three lines
   max_width: 432          # Canva doesn't shrink long names until they'd pass x 37
   name:     { font: fonts/MontserratClassic-Bold.ttf, size: 37.25, min_size: 22, color: "#FFFFFF", y: 261 }   # y = baseline
-  position: { font: fonts/Montserrat-Medium.ttf,      size: 17.25, min_size: 11, color: "#E3EFCF", y: 293.5 }
-  company:  { font: fonts/Montserrat-Medium.ttf,      size: 17.25, min_size: 11, color: "#F7F4EA", y: 322.5 }
+  position: { font: fonts/Montserrat-Medium.ttf,      size: 17.25, min_size: 14, color: "#E3EFCF", y: 293.5 }   # shrink a little, then wrap
+  company:  { font: fonts/Montserrat-Medium.ttf,      size: 17.25, min_size: 14, color: "#F7F4EA", y: 322.5 }
 
 crop: { face_height_ratio: 0.42, face_center_y: 0.38 }   # used from milestone 3
 

@@ -152,7 +152,7 @@ The photo frame and text block sit at fixed positions; only the text size flexes
 3. Still too wide: wrap onto two lines at the best word break, keep the shrunk size, and push the lines below it down by one line height.
 4. Still too wide: render at `min_size`, wrap, and flag `text_overflow` for review.
 
-The name, position and company blocks stay right-aligned to the same edge. When a line wraps, the whole text block shifts so it stays vertically balanced against the photo (centered on y 300).
+The name, position and company blocks stay right-aligned to the same edge. When a line wraps, the name stays where it is and the lines below it move down by one line height (decided 2026-12-02; an earlier draft re-centered the block).
 
 Names are rendered as given in the CSV. No automatic title-casing, because names like McDonald, DeAngelis and van der Berg break it.
 

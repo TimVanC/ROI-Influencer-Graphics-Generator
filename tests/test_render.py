@@ -126,7 +126,7 @@ text:
 # --- Text wrapping -------------------------------------------------------------
 
 @pytest.mark.skipif(not ARIAL.exists(), reason="needs a system TTF font")
-def test_very_long_line_wraps_at_min_size_and_shifts_block(tmp_path):
+def test_very_long_line_wraps_at_min_size_and_pushes_lines_down(tmp_path):
     from roicards.render import layout_text
 
     Image.new("RGB", (768, 500), (0, 0, 0)).save(tmp_path / "background.png")
@@ -153,9 +153,9 @@ text:
     assert pos.overflow  # still too wide for 200 px even when wrapped at 14
     step = 14 * 1.25
     assert pos_b[1] - pos_b[0] == pytest.approx(step)
-    # block shifted up by half the added height; company pushed down by one line
-    assert name_b[0] == pytest.approx(261 - step / 2)
-    assert co_b[0] == pytest.approx(322 + step / 2)
+    # name stays put; company pushed down by one line
+    assert name_b[0] == pytest.approx(261)
+    assert co_b[0] == pytest.approx(322 + step)
 
     result = render_card(cfg, p, Image.new("RGB", (100, 100)))
     assert "text_wrapped" in result.flags and "text_overflow" in result.flags
