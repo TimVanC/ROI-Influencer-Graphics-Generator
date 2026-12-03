@@ -41,13 +41,16 @@ def output_filename(person: Person, image_label: str) -> str:
     that match or can't be saved on Windows:
       - accents are stripped (sanitize_title strips them too)
       - ':' '&' and other Windows-illegal characters are removed
-      - '.' is removed: sanitize_title turns it into '-' but WordPress keeps
-        it in uploaded filenames, so "St. John" would never match
+      - '.' is removed, except between two letters/digits where it becomes
+        '-': sanitize_title turns every '.' into '-', but WordPress keeps dots
+        in uploaded filenames, so "A.G." has to be saved as "A-G" to match
+        the slug "a-g" (verified against the plugin on a local WordPress)
     Apostrophes and commas stay as typed.
     """
     raw = person.image_file_name.strip() or f"{person.last_name}, {person.first_name} - {image_label}"
     stem = raw[:-4] if raw.lower().endswith(".png") else raw
     clean = strip_accents(stem)
+    clean = re.sub(r"(?<=[A-Za-z0-9])\.(?=[A-Za-z0-9])", "-", clean)
     clean = "".join(ch for ch in clean if ch not in FILENAME_REMOVE)
     clean = re.sub(r"\s+", " ", clean).strip()
     if clean != stem:

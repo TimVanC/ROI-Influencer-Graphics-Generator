@@ -31,6 +31,13 @@ def test_filename_does_not_double_png_extension():
     assert output_filename(person(image_file_name="Russo Card.png"), LABEL) == "Russo Card.png"
 
 
+def test_filename_interior_period_becomes_dash_like_sanitize_title():
+    # sanitize_title("Gonchar, Meryl A.G. - ...") == "gonchar-meryl-a-g-...", and WordPress
+    # keeps dots in uploaded names, so the card must be saved as "A-G" (seen on a real import)
+    p = person(first_name="Meryl A.G.", last_name="Gonchar")
+    assert output_filename(p, LABEL) == "Gonchar, Meryl A-G - ROI Influencers Real Estate 2026.png"
+
+
 def test_filename_strips_accents_keeps_apostrophes():
     p = person(first_name="José", last_name="O'Brien-Peña")
     assert output_filename(p, LABEL) == "O'Brien-Pena, Jose - ROI Influencers Real Estate 2026.png"
@@ -47,7 +54,8 @@ def test_card_keeps_accents():
 
 def test_filename_slug_matches_plugin_slug():
     # plugin matches sanitize_title(raw) inside the uploaded filename; our cleaning must not change the slug
-    for first, last in [("José", "Peña"), ("Mary", "St. John"), ("Sean", "O'Brien"), ("Al", "Smith Jr.")]:
+    for first, last in [("José", "Peña"), ("Mary", "St. John"), ("Sean", "O'Brien"), ("Al", "Smith Jr."),
+                        ("Meryl A.G.", "Gonchar"), ("James E.", "Hanson II"), ("Peter", "Cocoziello, Jr.")]:
         raw = f"{last}, {first} - {LABEL}"
         assert wp_slug(output_filename(person(first_name=first, last_name=last), LABEL)[:-4]) == wp_slug(raw)
 
