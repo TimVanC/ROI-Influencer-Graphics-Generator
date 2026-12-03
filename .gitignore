@@ -18,7 +18,7 @@ lists/*/report.html
 lists/*/headshots/*
 !lists/*/headshots/.gitkeep
 lists/*/people.csv
-lists/*/master.csv
+lists/*/master*.csv
 lists/*/overrides.csv
 
 # OS / editor

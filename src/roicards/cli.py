@@ -201,6 +201,33 @@ def group(
     console.print(f"{sum(counts.values())} of {len(people)} cards copied; master copy untouched in {cfg.output.dir}")
     if stale:
         console.print(f"Removed {len(stale)} stale card(s) from groups/")
+
+    # Split the importer CSV the same way, so each group can be imported on its own.
+    master = cfg.list_dir / "master.csv"
+    if master.exists():
+        import csv
+
+        raw = master.read_bytes()
+        enc = "utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "cp1252"
+        rows = list(csv.DictReader(raw.decode(enc).splitlines()))
+        header = list(rows[0]) if rows else []
+        last_col = next((h for h in header if h.strip().lower().replace(" ", "") == "lastname"), None)
+        if last_col is None:
+            console.print(f"[yellow]{master.name}: no Last Name column, not split[/yellow]")
+            return
+        split = {name: [] for name, _, _ in spans}
+        for row in rows:
+            initial = fold(row[last_col])[:1].upper()
+            target = next((name for name, a, b in spans if a <= initial <= b), None)
+            if target:
+                split[target].append(row)
+        for name, group_rows in split.items():
+            out = cfg.list_dir / f"master-{name}.csv"
+            with open(out, "w", encoding=enc, newline="") as f:
+                w = csv.DictWriter(f, fieldnames=header)
+                w.writeheader()
+                w.writerows(group_rows)
+            console.print(f"  {name:<6} {len(group_rows):>4} rows   -> {out}")
     if unplaced:
         console.print(f"[yellow]Not in any range: {', '.join(unplaced)}[/yellow]")
     if missing:

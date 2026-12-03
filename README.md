@@ -45,7 +45,8 @@ uv run roicards match   lists/real-estate-2026                # matching + repor
 uv run roicards match   lists/real-estate-2026 --rename       # also copies matches to headshots_clean/
 uv run roicards preview lists/real-estate-2026 --person "Kim, Angela" --debug
 uv run roicards init    lists/energy-2026 --name "Energy 2026" --label "ROI Influencers Energy 2026"
-uv run roicards group   lists/real-estate-2026 A-D F-L M-R S-Z   # copies cards into output/groups/<range>/
+uv run roicards group   lists/real-estate-2026 A-D F-L M-R S-Z   # copies cards into output/groups/<range>/ and,
+                                                                 # if master.csv exists, writes master-<range>.csv
 ```
 
 Exit code is 1 when anyone is `review` or `missing`, 0 when the list is clean.
